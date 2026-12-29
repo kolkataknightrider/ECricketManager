@@ -1,86 +1,81 @@
 name: Android APK Build
 
-# Run from the GitHub mobile app / website: Actions tab -> "Android APK Build" -> Run workflow.
-# The APK appears under the run's "Artifacts" section as ECricketManager-APK.
-
 on:
-  workflow_dispatch:
-  push:
-    branches: [main, master]
+workflow_dispatch:
+push:
+branches: [main, master]
 
 jobs:
-  buildAndroid:
-    name: Build ECricketManager.apk
-    runs-on: ubuntu-latest
-    steps:
-      - name: Checkout
-        uses: actions/checkout@v4
-        with:
-          fetch-depth: 0
-          lfs: false
+buildAndroid:
+name: Build ECricketManager.apk
+runs-on: ubuntu-latest
 
-      - name: Cache Library (faster rebuilds)
-        uses: actions/cache@v4
-        with:
-          path: Library
-          key: Library-Android-${{ hashFiles('Packages/manifest.json') }}
-          restore-keys: |
-            Library-Android-
+steps:
+  - name: Checkout
+    uses: actions/checkout@v4
+    with:
+      fetch-depth: 0
+      lfs: false
 
-      - name: Free disk space
-        uses: jlumbroso/free-disk-space@main
-        with:
-          tool-cache: false
-          android: true
-          dotnet: true
-          haskell: true
-          large-packages: true
-          docker-images: true
-          swap-storage: false
+  - name: Cache Library
+    uses: actions/cache@v4
+    with:
+      path: Library
+      key: Library-Android-${{ hashFiles('Packages/manifest.json') }}
+      restore-keys: |
+        Library-Android-
 
-      # Unity licensing: Personal license users add UNITY_LICENSE (.ulf contents) +
-      # UNITY_EMAIL + UNITY_PASSWORD secrets. Professional users may instead set UNITY_SERIAL.
-      # (See docs/BUILD_ON_PHONE.md - Path A avoids this entirely via Unity Build Automation.)
-      - name: Activate Unity license
-        uses: game-ci/unity-activate@v4
-        env:
-          UNITY_LICENSE: ${{ secrets.UNITY_LICENSE }}
-          UNITY_EMAIL: ${{ secrets.UNITY_EMAIL }}
-          UNITY_PASSWORD: ${{ secrets.UNITY_PASSWORD }}
-          UNITY_SERIAL: ${{ secrets.UNITY_SERIAL }}
+  - name: Free disk space
+    uses: jlumbroso/free-disk-space@main
+    with:
+      tool-cache: false
+      android: true
+      dotnet: true
+      haskell: true
+      large-packages: true
+      docker-images: true
+      swap-storage: false
 
-      - name: Build Android APK
-        uses: game-ci/unity-builder@v4
-        env:
-          UNITY_LICENSE: ${{ secrets.UNITY_LICENSE }}
-          UNITY_EMAIL: ${{ secrets.UNITY_EMAIL }}
-          UNITY_PASSWORD: ${{ secrets.UNITY_PASSWORD }}
-          UNITY_SERIAL: ${{ secrets.UNITY_SERIAL }}
-        with:
-          targetPlatform: Android
-          unityVersion: auto
-          androidExportType: androidPackage
-          buildMethod: ECricket.EditorTools.CiPipeline.BuildApk
+  - name: Activate Unity license
+    uses: game-ci/unity-activate@v2
+    env:
+      UNITY_LICENSE: ${{ secrets.UNITY_LICENSE }}
+      UNITY_EMAIL: ${{ secrets.UNITY_EMAIL }}
+      UNITY_PASSWORD: ${{ secrets.UNITY_PASSWORD }}
+      UNITY_SERIAL: ${{ secrets.UNITY_SERIAL }}
 
-      - name: Upload APK artifact
-        uses: actions/upload-artifact@v4
-        with:
-          name: ECricketManager-APK
-          path: build/Android/*.apk
-          if-no-files-found: error
-          retention-days: 30
+  - name: Build Android APK
+    uses: game-ci/unity-builder@v4
+    env:
+      UNITY_LICENSE: ${{ secrets.UNITY_LICENSE }}
+      UNITY_EMAIL: ${{ secrets.UNITY_EMAIL }}
+      UNITY_PASSWORD: ${{ secrets.UNITY_PASSWORD }}
+      UNITY_SERIAL: ${{ secrets.UNITY_SERIAL }}
+    with:
+      targetPlatform: Android
+      unityVersion: auto
+      androidExportType: androidPackage
+      buildMethod: ECricket.EditorTools.CiPipeline.BuildApk
 
-      - name: GitHub Release (on tag, e.g. v1.0)
-        if: startsWith(github.ref, 'refs/tags/')
-        uses: softprops/action-gh-release@v2
-        with:
-          files: build/Android/*.apk
+  - name: Upload APK artifact
+    uses: actions/upload-artifact@v4
+    with:
+      name: ECricketManager-APK
+      path: build/Android/*.apk
+      if-no-files-found: error
+      retention-days: 30
 
-      - name: Return Unity license
-        if: always()
-        uses: game-ci/unity-return-license@v4
-        env:
-          UNITY_LICENSE: ${{ secrets.UNITY_LICENSE }}
-          UNITY_EMAIL: ${{ secrets.UNITY_EMAIL }}
-          UNITY_PASSWORD: ${{ secrets.UNITY_PASSWORD }}
-          UNITY_SERIAL: ${{ secrets.UNITY_SERIAL }}
+  - name: GitHub Release
+    if: startsWith(github.ref, 'refs/tags/')
+    uses: softprops/action-gh-release@v2
+    with:
+      files: build/Android/*.apk
+
+  - name: Return Unity license
+    if: always()
+    uses: game-ci/unity-return-license@v2
+    env:
+      UNITY_LICENSE: ${{ secrets.UNITY_LICENSE }}
+      UNITY_EMAIL: ${{ secrets.UNITY_EMAIL }}
+      UNITY_PASSWORD: ${{ secrets.UNITY_PASSWORD }}
+      UNITY_SERIAL: ${{ secrets.UNITY_SERIAL }}
