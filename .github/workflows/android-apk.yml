@@ -10,6 +10,9 @@ name: Android APK Build (ECricket Manager)
 on:
   workflow_dispatch:
 
+permissions:
+  contents: write
+
 jobs:
   buildApk:
     name: Build ECricketManager.apk
