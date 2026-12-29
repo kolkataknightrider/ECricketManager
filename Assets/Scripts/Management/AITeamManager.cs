@@ -21,8 +21,8 @@ namespace ECricket {
             if (mine.Count < 20 || theirs.Count < 20) return;
             mine.Sort((a, b) => a.scout.CompareTo(b.scout));
             theirs.Sort((a, b) => b.scout.CompareTo(a.scout));
-            var target = theirs[rng.Int(0, Mathf.Min(5, theirs.Count))];
-            var give = mine[rng.Int(0, Mathf.Min(6, mine.Count))];
+            var target = theirs[rng.Int(0, System.Math.Min(5, theirs.Count))];
+            var give = mine[rng.Int(0, System.Math.Min(6, mine.Count))];
             EventBus.RaiseToast("Trade Offer (" + db.Team(other).shortName + ")",
                 "They want " + give.name + " for " + target.name + ". Open Trade Market to respond.");
         }
