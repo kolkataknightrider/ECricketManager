@@ -1,20 +1,15 @@
-# Unity license note (for GitHub Actions / GameCI builds)
+# Unity license note (GitHub Actions route)
 
-The old .alf -> license.unity3d.com/manual flow is **discontinued by Unity**
-(GameCI's request-activation-file action now errors: "no longer supported").
+Old .alf -> manual-activation flow is discontinued by Unity. Current supported
+route used by this repo's workflow (`android-apk.yml`):
 
-Current supported routes to run the GameCI APK build:
+- Add just TWO repo secrets: `UNITY_EMAIL` + `UNITY_PASSWORD`
+  (any free Unity Personal account — activation happens directly inside the
+  Unity docker container via Unity.Licensing.Client --activate-ulf
+  --include-personal; no .ulf file and no desktop Unity Hub needed).
+- Secret settings page:
+  https://github.com/kolkataknightrider/ECricketManager/settings/secrets/actions
 
-1. **Unity Build Automation (recommended for phone-only users)** — no license
-   file needed at all. See docs/BUILD_ON_PHONE.md (Path A). Build Method:
-   `ECricket.EditorTools.CiPipeline.BuildApk`.
-
-2. **GameCI Actions route** — activate a free Unity Personal license in
-   Unity Hub on any computer once (Windows/Mac/Linux), copy
-   `Unity_lic.ulf`, then add repo secrets:
-   - `UNITY_LICENSE` = full contents of the .ulf
-   - `UNITY_EMAIL`   = Unity account email
-   - `UNITY_PASSWORD`= Unity account password
-   Then re-run the "Android APK Build" workflow. The pipeline is verified to
-   run through checkout/cache/setup and stops only at license activation
-   until these secrets exist.
+Alternative with zero secrets: Unity Build Automation (cloud.unity.com) —
+see docs/BUILD_ON_PHONE.md (Path A), Build Method:
+`ECricket.EditorTools.CiPipeline.BuildApk`.
