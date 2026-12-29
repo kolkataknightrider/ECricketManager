@@ -42,7 +42,7 @@ jobs:
       # UNITY_EMAIL + UNITY_PASSWORD secrets. Professional users may instead set UNITY_SERIAL.
       # (See docs/BUILD_ON_PHONE.md - Path A avoids this entirely via Unity Build Automation.)
       - name: Activate Unity license
-        uses: game-ci/unity-activate@v4
+        uses: game-ci/unity-activate@v2
         env:
           UNITY_LICENSE: ${{ secrets.UNITY_LICENSE }}
           UNITY_EMAIL: ${{ secrets.UNITY_EMAIL }}
@@ -59,6 +59,7 @@ jobs:
         with:
           targetPlatform: Android
           unityVersion: auto
+          customImage: unityci/editor:ubuntu-6000.3.26f1-android-4.0.0
           androidExportType: androidPackage
           buildMethod: ECricket.EditorTools.CiPipeline.BuildApk
 
@@ -78,7 +79,7 @@ jobs:
 
       - name: Return Unity license
         if: always()
-        uses: game-ci/unity-return-license@v4
+        uses: game-ci/unity-return-license@v2
         env:
           UNITY_LICENSE: ${{ secrets.UNITY_LICENSE }}
           UNITY_EMAIL: ${{ secrets.UNITY_EMAIL }}
