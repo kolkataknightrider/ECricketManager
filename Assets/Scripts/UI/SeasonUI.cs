@@ -186,6 +186,10 @@ namespace ECricket {
         private static object GetPath(System.Collections.Generic.Dictionary<string, object> d, string key) {
             object v; return d != null && d.TryGetValue(key, out v) ? v : null;
         }
+        private static object GetPath(object o, string key) {
+            var d = o as System.Collections.Generic.Dictionary<string, object>;
+            object v; return d != null && d.TryGetValue(key, out v) ? v : null;
+        }
         private string NameOf(string id) { var p = GameDatabase.I.Player(id); if (p != null) return p.name; var t = GameDatabase.I.Team(id); return t != null ? t.name : id; }
         private string NameOfPlayerName(string name) { return name ?? "—"; }
         private string Short(string id) { var t = GameDatabase.I.Team(id); return t != null ? t.shortName : id; }

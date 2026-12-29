@@ -14,7 +14,7 @@ namespace ECricket {
         private float _meterValue, _meterDir = 1f;
         private bool _timingPhase, _locked;
         private Text _status;
-        private Image _meterFill;
+        private RectTransform _meterFill;
         private Dictionary<int, ShotDTO> _zoneShots;
 
         private static readonly string[] ZoneNames = { "Straight", "Cover (Off)", "Extra Cover", "Mid-wicket", "Deep Mid-wicket", "Square Leg", "Fine Leg", "Point" };

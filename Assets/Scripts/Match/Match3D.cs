@@ -27,7 +27,7 @@ namespace ECricket {
 
         private void Start() {
             var cfg = GameManager.I.PendingMatch;
-            if (cfg == null) { GameManager.I.GoScene("MainMenu"); return; }
+            if (cfg == null) { GameManager.GoScene("MainMenu"); return; }
             ShotLibrary.LoadFromResources();
             DeliveryLibrary.LoadFromResources();
             _commentary = new CommentaryEngine();
@@ -351,7 +351,7 @@ namespace ECricket {
             GameManager.I.PendingPlayoffFinal = false;
             MatchEndUI.Show(_eng, () => {
                 GameManager.I.AutoSave();
-                GameManager.I.GoScene("Season");
+                GameManager.GoScene("Season");
             });
         }
         private string MarginText(MatchResult r) {

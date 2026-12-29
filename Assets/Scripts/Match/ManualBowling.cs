@@ -15,7 +15,7 @@ namespace ECricket {
         private float _meterDir = 1f;
         private Slider _sliderCache;
         private Text _meterLabel;
-        private Image _meterFill;
+        private RectTransform _meterFill;
 
         public static ManualBowling Show(System.Action<BallInput> onDone, List<DeliveryDTO> options) {
             var go = new GameObject("ManualBowling");

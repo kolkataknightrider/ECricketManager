@@ -156,8 +156,8 @@ namespace ECricket {
             if (input.manualBat) {
                 shotId = input.shotId; variant = input.shotVariant; timing = input.batTiming;
             } else {
-                var shot = ShotLibrary.PickForAI(aggression, IsSpin(bowler), rng);
-                shotId = shot.id; variant = ai.PickVariant(shot, aggression);
+                var pickedShot = ShotLibrary.PickForAI(aggression, IsSpin(bowler), rng);
+                shotId = pickedShot.id; variant = ai.PickVariant(pickedShot, aggression);
                 timing = ai.TimingQuality(batter, bowler, this);
             }
             var shotBase = ShotLibrary.ById(shotId) ?? ShotLibrary.Named[0];
@@ -167,8 +167,8 @@ namespace ECricket {
             int delId; float bowlQ;
             if (input.manualBowl) { delId = input.deliveryId; bowlQ = input.bowlQuality; }
             else {
-                var del = DeliveryLibrary.PickForAI(ai.BowlAggression(this), Phase(), rng);
-                delId = del.id; bowlQ = ai.BowlExecution(bowler, this);
+                var pickedDel = DeliveryLibrary.PickForAI(ai.BowlAggression(this), Phase(), rng);
+                delId = pickedDel.id; bowlQ = ai.BowlExecution(bowler, this);
             }
             var del = DeliveryLibrary.ById(delId) ?? DeliveryLibrary.All[0];
             e.deliveryId = delId;
@@ -306,7 +306,7 @@ namespace ECricket {
             inn.batterOut[e.batterId] = true;
             inn.fallOfWickets.Add(string.Format("{0}-{1} ({2}, {3}.{4})", inn.runs, inn.wickets + 1, NameOf(e.batterId), inn.balls / 6, inn.balls % 6));
             inn.wickets++;
-            if (inn.wickets >= 10) { e.legal = inn.legal; }
+            if (inn.wickets >= 10) { e.legal = true; }
             // next batter in
             if (inn.wickets < 10 && inn.nextBatterIdx < inn.battingOrder.Count) {
                 inn.strikerId = inn.battingOrder[inn.nextBatterIdx]; inn.nextBatterIdx++;

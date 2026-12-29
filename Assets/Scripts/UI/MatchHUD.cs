@@ -46,7 +46,7 @@ namespace ECricket {
             UIFactory.TextButton(bar, "cam", Localizer.I.T("camera"), new Vector2(0.69f, 0.15f), new Vector2(0.84f, 0.85f), Vector2.zero, Vector2.zero,
                 () => { var cd = Camera.main != null ? Camera.main.GetComponent<CameraDirector>() : null; if (cd != null) cd.SetBoundaryCam(); }, UIFactory.PanelLight, 24);
             UIFactory.TextButton(bar, "quit", Localizer.I.T("quit_match"), new Vector2(0.85f, 0.15f), new Vector2(0.99f, 0.85f), Vector2.zero, Vector2.zero,
-                () => { GameManager.I.AutoSave(); GameManager.I.GoScene("Season"); }, UIFactory.PanelLight, 24);
+                () => { GameManager.I.AutoSave(); GameManager.GoScene("Season"); }, UIFactory.PanelLight, 24);
             RefreshModeLabels();
         }
         private void RefreshModeLabels() {
