@@ -29,11 +29,11 @@ namespace ECricket.EditorTools {
                 lightGo.transform.rotation = Quaternion.Euler(55f, 35f, 0);
                 var boot = new GameObject("SceneBoot");
                 switch (name) {
-                    case "MainMenu": boot.AddComponent<ECricket.UI.MainMenuUI>(); break;
-                    case "Auction": boot.AddComponent<ECricket.Auction.AuctionUI>(); break;
-                    case "Manage": boot.AddComponent<ECricket.UI.ManageUI>(); break;
-                    case "Season": boot.AddComponent<ECricket.UI.SeasonUI>(); break;
-                    case "Match": boot.AddComponent<ECricket.Match.Match3D>(); break;
+                    case "MainMenu": boot.AddComponent<ECricket.MainMenuUI>(); break;
+                    case "Auction": boot.AddComponent<ECricket.AuctionUI>(); break;
+                    case "Manage": boot.AddComponent<ECricket.ManageUI>(); break;
+                    case "Season": boot.AddComponent<ECricket.SeasonUI>(); break;
+                    case "Match": boot.AddComponent<ECricket.Match3D>(); break;
                 }
                 EditorSceneManager.SaveScene(scene, path);
                 list.Add(new EditorBuildSettingsScene(path, true));

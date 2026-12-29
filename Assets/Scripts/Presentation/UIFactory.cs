@@ -31,7 +31,7 @@ namespace ECricket {
             return c;
         }
 
-        public static RectTransform Panel(Transform parent, string name, Vector2 anchorMin, Vector2 anchorMax, Vector2 offsetMin, Vector2 offsetMax, Color? color = null) {
+        public static RectTransform PanelBox(Transform parent, string name, Vector2 anchorMin, Vector2 anchorMax, Vector2 offsetMin, Vector2 offsetMax, Color? color = null) {
             var go = new GameObject(name, typeof(Image));
             var rt = go.GetComponent<RectTransform>();
             rt.SetParent(parent, false);
@@ -77,7 +77,7 @@ namespace ECricket {
         }
 
         public static ScrollRect ScrollList(Transform parent, string name, Vector2 anchorMin, Vector2 anchorMax, Vector2 offMin, Vector2 offMax, out RectTransform content) {
-            var root = Panel(parent, name, anchorMin, anchorMax, offMin, offMax, new Color(0, 0, 0, 0.25f));
+            var root = PanelBox(parent, name, anchorMin, anchorMax, offMin, offMax, new Color(0, 0, 0, 0.25f));
             var go = new GameObject("scroll", typeof(ScrollRect), typeof(Image), typeof(RectMask2D));
             var sr = go.GetComponent<ScrollRect>();
             var srt = go.GetComponent<RectTransform>();
@@ -101,7 +101,7 @@ namespace ECricket {
         }
 
         public static Toggle BoolToggle(Transform parent, string name, Vector2 anchorMin, Vector2 anchorMax, Vector2 offMin, Vector2 offMax, string label, bool value, System.Action<bool> on) {
-            var root = Panel(parent, name, anchorMin, anchorMax, offMin, offMax, PanelLight);
+            var root = PanelBox(parent, name, anchorMin, anchorMax, offMin, offMax, PanelLight);
             var txt = Label(root.transform, "lbl", label, 26, TextAnchor.MiddleLeft);
             Place(txt, new Vector2(0, 0), new Vector2(0.75f, 1), new Vector2(16, 0), new Vector2(0, 0));
             var btnGo = new GameObject("toggle", typeof(Image), typeof(Button));
@@ -125,7 +125,7 @@ namespace ECricket {
         }
 
         public static Slider FloatSlider(Transform parent, string name, Vector2 anchorMin, Vector2 anchorMax, Vector2 offMin, Vector2 offMax, string label, float value, float min, float max, System.Action<float> on) {
-            var root = Panel(parent, name, anchorMin, anchorMax, offMin, offMax, PanelLight);
+            var root = PanelBox(parent, name, anchorMin, anchorMax, offMin, offMax, PanelLight);
             var txt = Label(root.transform, "lbl", label + ":  " + value.ToString("0.00"), 26, TextAnchor.MiddleLeft);
             Place(txt, new Vector2(0, 0), new Vector2(1, 0.5f), new Vector2(16, 0), new Vector2(0, 0));
             var go = new GameObject("slider", typeof(Slider));
@@ -157,7 +157,7 @@ namespace ECricket {
         public static void Row<T>(RectTransform content, System.Action<RectTransform, int> buildRow, System.Collections.Generic.IList<T> items, float rowHeight) {
             float y = 0f;
             for (int i = 0; i < items.Count; i++) {
-                var row = Panel(content, "row" + i, new Vector2(0, 1), Vector2.one,
+                var row = PanelBox(content, "row" + i, new Vector2(0, 1), Vector2.one,
                     new Vector2(0, -y - rowHeight), new Vector2(0, -y), new Color(1, 1, 1, 0.04f + (i % 2) * 0.03f));
                 buildRow(row, i);
                 y += rowHeight;

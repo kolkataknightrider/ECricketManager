@@ -1,6 +1,5 @@
 using UnityEngine;
 using UnityEngine.UI;
-using ECricket.Presentation;
 
 namespace ECricket {
     /// Full settings screen: graphics, FPS, sound, commentary, language, ball trail, performance mode, auction budget.
@@ -13,7 +12,7 @@ namespace ECricket {
         private void Start() {
             var s = SettingsManager.I.Data;
             _canvas = UIFactory.RootCanvas("SettingsCanvas");
-            var panel = UIFactory.Panel(_canvas.transform, "p", new Vector2(0.14f, 0.08f), new Vector2(0.86f, 0.94f), Vector2.zero, Vector2.zero, UIFactory.Panel);
+            var panel = UIFactory.PanelBox(_canvas.transform, "p", new Vector2(0.14f, 0.08f), new Vector2(0.86f, 0.94f), Vector2.zero, Vector2.zero, UIFactory.Panel);
             var title = UIFactory.Label(panel, "t", Localizer.I.T("settings"), 40, TextAnchor.MiddleCenter, UIFactory.Accent);
             UIFactory.Place(title, new Vector2(0, 0.93f), Vector2.one, Vector2.zero, Vector2.zero);
             RectTransform content;

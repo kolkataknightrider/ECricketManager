@@ -1,6 +1,5 @@
 using UnityEngine;
 using UnityEngine.UI;
-using ECricket.Presentation;
 
 namespace ECricket {
     /// Result screen: score, margin, POTM; routes back to Season.
@@ -12,7 +11,7 @@ namespace ECricket {
         }
         private void Build(MatchEngine eng, System.Action onContinue) {
             var canvas = UIFactory.RootCanvas("EndCanvas");
-            var panel = UIFactory.Panel(canvas.transform, "p", new Vector2(0.22f, 0.18f), new Vector2(0.78f, 0.85f), Vector2.zero, Vector2.zero, UIFactory.Panel);
+            var panel = UIFactory.PanelBox(canvas.transform, "p", new Vector2(0.22f, 0.18f), new Vector2(0.78f, 0.85f), Vector2.zero, Vector2.zero, UIFactory.Panel);
             var db = GameDatabase.I;
             var t = db.Team(eng.Config.home); var t2 = db.Team(eng.Config.away);
             var title = UIFactory.Label(panel, "t", Localizer.I.T("match_result"), 40, TextAnchor.MiddleCenter, UIFactory.Accent);

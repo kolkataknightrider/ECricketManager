@@ -2,7 +2,6 @@ using System;
 using System.Collections;
 using UnityEngine;
 using UnityEngine.UI;
-using ECricket.Presentation;
 
 namespace ECricket {
     /// Toss ceremony UI: call heads/tails, then bat/bowl decision.
@@ -11,7 +10,7 @@ namespace ECricket {
 
         public IEnumerator AskCall(Action<bool> onHeads) {
             var canvas = UIFactory.RootCanvas("TossCanvas");
-            var panel = UIFactory.Panel(canvas.transform, "p", new Vector2(0.3f, 0.3f), new Vector2(0.7f, 0.72f), Vector2.zero, Vector2.zero, UIFactory.Panel);
+            var panel = UIFactory.PanelBox(canvas.transform, "p", new Vector2(0.3f, 0.3f), new Vector2(0.7f, 0.72f), Vector2.zero, Vector2.zero, UIFactory.Panel);
             var title = UIFactory.Label(panel, "t", Localizer.I.T("toss") + " — " + Localizer.I.T("heads") + " / " + Localizer.I.T("tails") + "?", 36, TextAnchor.MiddleCenter, UIFactory.Accent);
             UIFactory.Place(title, new Vector2(0, 0.7f), Vector2.one, Vector2.zero, Vector2.zero);
             UIFactory.TextButton(panel, "heads", Localizer.I.T("heads"), new Vector2(0.08f, 0.3f), new Vector2(0.5f, 0.62f), Vector2.zero, Vector2.zero,
@@ -24,7 +23,7 @@ namespace ECricket {
         }
         public IEnumerator AskDecision(Action<string> onDecision) {
             var canvas = UIFactory.RootCanvas("TossDecision");
-            var panel = UIFactory.Panel(canvas.transform, "p", new Vector2(0.3f, 0.3f), new Vector2(0.7f, 0.72f), Vector2.zero, Vector2.zero, UIFactory.Panel);
+            var panel = UIFactory.PanelBox(canvas.transform, "p", new Vector2(0.3f, 0.3f), new Vector2(0.7f, 0.72f), Vector2.zero, Vector2.zero, UIFactory.Panel);
             var title = UIFactory.Label(panel, "t", Localizer.I.T("toss") + " — " + Localizer.I.T("bat") + " / " + Localizer.I.T("bowl") + "?", 36, TextAnchor.MiddleCenter, UIFactory.Accent);
             UIFactory.Place(title, new Vector2(0, 0.7f), Vector2.one, Vector2.zero, Vector2.zero);
             UIFactory.TextButton(panel, "bat", Localizer.I.T("bat") + " FIRST", new Vector2(0.08f, 0.3f), new Vector2(0.5f, 0.62f), Vector2.zero, Vector2.zero,

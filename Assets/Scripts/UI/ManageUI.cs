@@ -1,7 +1,6 @@
 using System.Collections.Generic;
 using UnityEngine;
 using UnityEngine.UI;
-using ECricket.Presentation;
 
 namespace ECricket {
     /// Team HQ: Squad | Playing XI | Trade Market tabs with full management actions.
@@ -22,7 +21,7 @@ namespace ECricket {
         private void Build() {
             if (_canvas != null) Destroy(_canvas.gameObject);
             _canvas = UIFactory.RootCanvas("ManageCanvas");
-            var bg = UIFactory.Panel(_canvas.transform, "bg", Vector2.zero, Vector2.one, Vector2.zero, Vector2.zero, new Color(0.03f, 0.05f, 0.09f));
+            var bg = UIFactory.PanelBox(_canvas.transform, "bg", Vector2.zero, Vector2.one, Vector2.zero, Vector2.zero, new Color(0.03f, 0.05f, 0.09f));
             var team = GameDatabase.I.Team(GameManager.I.UserTeamId);
             var title = UIFactory.Label(bg, "title", team.name + " — " + Localizer.I.T("team_hq") + "   " + Localizer.I.T("purse") + ": " + ContractManager.Cr(team.purseCr), 36, TextAnchor.MiddleLeft, PlayerAvatar.Hex(team.color));
             UIFactory.Place(title, new Vector2(0.02f, 0.9f), new Vector2(0.6f, 0.99f), new Vector2(16, 0), Vector2.zero);
@@ -34,7 +33,7 @@ namespace ECricket {
                     new Vector2(0.35f + i * 0.2f, 0.9f), new Vector2(0.35f + i * 0.2f + 0.19f, 0.985f), Vector2.zero, Vector2.zero,
                     () => { _tab = tabs[ti]; Build(); }, _tab == tabs[i] ? UIFactory.Accent : UIFactory.PanelLight, 24);
             }
-            var body = UIFactory.Panel(bg, "body", new Vector2(0.02f, 0.1f), new Vector2(0.98f, 0.88f), Vector2.zero, Vector2.zero, new Color(0, 0, 0, 0.15f));
+            var body = UIFactory.PanelBox(bg, "body", new Vector2(0.02f, 0.1f), new Vector2(0.98f, 0.88f), Vector2.zero, Vector2.zero, new Color(0, 0, 0, 0.15f));
             RectTransform content;
             UIFactory.ScrollList(body, "list", Vector2.zero, Vector2.one, new Vector2(8, 8), new Vector2(-8, -8), out content);
             float y = 0f;
@@ -62,7 +61,7 @@ namespace ECricket {
             }
             foreach (var p in roster) {
                 var pid = p.id;
-                var row = UIFactory.Panel(content, "p" + pid, new Vector2(0, 1), Vector2.one, new Vector2(0, -y - 42), new Vector2(0, -y), new Color(1, 1, 1, 0.04f));
+                var row = UIFactory.PanelBox(content, "p" + pid, new Vector2(0, 1), Vector2.one, new Vector2(0, -y - 42), new Vector2(0, -y), new Color(1, 1, 1, 0.04f));
                 var info = UIFactory.Label(row, "l",
                     p.name + "  ·  " + p.roleStr + (p.keeper ? "/WK" : "") + "  ·  " + p.country + (p.overseas ? " ★" : "") +
                     "  ·  " + p.StatsLine + "   F" + p.form.ToString("0") + "/Fi" + p.fitness.ToString("0") + (p.injuredForMatches > 0 ? "  [INJ]" : ""), 22);
@@ -105,7 +104,7 @@ namespace ECricket {
                 var p = db.Player(_xiPick[i]);
                 if (p == null) continue;
                 var pid = p.id;
-                var row = UIFactory.Panel(content, "xi" + i, new Vector2(0, 1), Vector2.one, new Vector2(0, -y - 38), new Vector2(0, -y), new Color(1, 1, 1, 0.05f));
+                var row = UIFactory.PanelBox(content, "xi" + i, new Vector2(0, 1), Vector2.one, new Vector2(0, -y - 38), new Vector2(0, -y), new Color(1, 1, 1, 0.05f));
                 var lbl = UIFactory.Label(row, "l", (i + 1) + ". " + p.name + (p.overseas ? " ★" : "") + "  ·  " + p.roleStr, 22);
                 UIFactory.Place(lbl, Vector2.zero, Vector2.one, new Vector2(10, 0), new Vector2(-150, 0));
                 UIFactory.TextButton(row, "rm", "—", new Vector2(0.92f, 0.12f), new Vector2(0.99f, 0.88f), Vector2.zero, Vector2.zero,
@@ -120,7 +119,7 @@ namespace ECricket {
             y += 34f;
             foreach (var p in bench) {
                 var pid = p.id;
-                var row = UIFactory.Panel(content, "b" + pid, new Vector2(0, 1), Vector2.one, new Vector2(0, -y - 36), new Vector2(0, -y), new Color(1, 1, 1, 0.03f));
+                var row = UIFactory.PanelBox(content, "b" + pid, new Vector2(0, 1), Vector2.one, new Vector2(0, -y - 36), new Vector2(0, -y), new Color(1, 1, 1, 0.03f));
                 var lbl = UIFactory.Label(row, "l", p.name + (p.overseas ? " ★" : "") + "  ·  " + p.roleStr + "  ·  Bat " + p.BatRating.ToString("0") + " / Bowl " + p.BowlRating.ToString("0") + (p.injuredForMatches > 0 ? "  [INJ]" : ""), 22);
                 UIFactory.Place(lbl, Vector2.zero, Vector2.one, new Vector2(10, 0), new Vector2(-150, 0));
                 UIFactory.TextButton(row, "add", "+", new Vector2(0.92f, 0.12f), new Vector2(0.99f, 0.88f), Vector2.zero, Vector2.zero,
@@ -164,7 +163,7 @@ namespace ECricket {
             foreach (var tid in db.TeamIds) {
                 if (tid == myTeam.id) continue;
                 var t = db.Team(tid);
-                var row = UIFactory.Panel(content, "t" + tid, new Vector2(0, 1), Vector2.one, new Vector2(0, -y - 40), new Vector2(0, -y), new Color(1, 1, 1, 0.04f));
+                var row = UIFactory.PanelBox(content, "t" + tid, new Vector2(0, 1), Vector2.one, new Vector2(0, -y - 40), new Vector2(0, -y), new Color(1, 1, 1, 0.04f));
                 var lbl = UIFactory.Label(row, "l", t.name + " (" + db.AllPlayersOf(tid).Count + " players)", 24);
                 UIFactory.Place(lbl, Vector2.zero, Vector2.one, new Vector2(10, 0), new Vector2(-160, 0));
                 var tid2 = tid;
@@ -178,7 +177,7 @@ namespace ECricket {
         private void ShowTeamTradePanel(string otherTeamId) {
             var db = GameDatabase.I;
             var canvas = UIFactory.RootCanvas("TradePanel");
-            var panel = UIFactory.Panel(canvas.transform, "p", new Vector2(0.1f, 0.08f), new Vector2(0.9f, 0.94f), Vector2.zero, Vector2.zero, UIFactory.Panel);
+            var panel = UIFactory.PanelBox(canvas.transform, "p", new Vector2(0.1f, 0.08f), new Vector2(0.9f, 0.94f), Vector2.zero, Vector2.zero, UIFactory.Panel);
             var team = db.Team(otherTeamId);
             var title = UIFactory.Label(panel, "t", Localizer.I.T("trade") + ": " + team.name, 34, TextAnchor.MiddleLeft, UIFactory.Accent);
             UIFactory.Place(title, new Vector2(0, 0.93f), Vector2.one, new Vector2(12, 0), Vector2.zero);
@@ -187,7 +186,7 @@ namespace ECricket {
             float y = 0f;
             foreach (var p in db.AllPlayersOf(otherTeamId)) {
                 var pid = p.id;
-                var row = UIFactory.Panel(content, "p" + pid, new Vector2(0, 1), Vector2.one, new Vector2(0, -y - 38), new Vector2(0, -y), new Color(1, 1, 1, 0.04f));
+                var row = UIFactory.PanelBox(content, "p" + pid, new Vector2(0, 1), Vector2.one, new Vector2(0, -y - 38), new Vector2(0, -y), new Color(1, 1, 1, 0.04f));
                 var lbl = UIFactory.Label(row, "l", p.name + "  ·  " + p.roleStr + "  ·  value ~" + ContractManager.Cr(TransferManager.MarketValueCr(p)), 22);
                 UIFactory.Place(lbl, Vector2.zero, Vector2.one, new Vector2(10, 0), new Vector2(-160, 0));
                 UIFactory.TextButton(row, "sel", Localizer.I.T("propose"), new Vector2(0.93f, 0.12f), new Vector2(0.99f, 0.88f), Vector2.zero, Vector2.zero,

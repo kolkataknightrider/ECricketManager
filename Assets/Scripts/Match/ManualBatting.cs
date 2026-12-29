@@ -1,7 +1,6 @@
 using System.Collections.Generic;
 using UnityEngine;
 using UnityEngine.UI;
-using ECricket.Presentation;
 
 namespace ECricket {
     /// Touch UI for manual batting: choose zone + shot variant before the ball, tap for timing.
@@ -29,7 +28,7 @@ namespace ECricket {
         private void Build(System.Action<BallInput> onDone) {
             _onDone = onDone;
             _canvas = UIFactory.RootCanvas("ManualBatCanvas");
-            _panel = UIFactory.Panel(_canvas.transform, "batPanel", new Vector2(0.06f, 0.08f), new Vector2(0.94f, 0.42f), Vector2.zero, Vector2.zero, UIFactory.Panel);
+            _panel = UIFactory.PanelBox(_canvas.transform, "batPanel", new Vector2(0.06f, 0.08f), new Vector2(0.94f, 0.42f), Vector2.zero, Vector2.zero, UIFactory.Panel);
             _status = UIFactory.Label(_panel, "st", Localizer.I.T("shot") + " — " + Localizer.I.T("timing"), 26, TextAnchor.UpperLeft, UIFactory.Accent);
             UIFactory.Place(_status, new Vector2(0, 0.85f), Vector2.one, new Vector2(14, 6), new Vector2(-8, 0));
             // 8 zone buttons
@@ -52,8 +51,8 @@ namespace ECricket {
             var loftLabel = UIFactory.Label(_panel, "zonehint", "Tap a zone + variant. The timing bar starts when the ball is released — tap anywhere to play the shot!", 22, TextAnchor.MiddleLeft, UIFactory.Dim);
             UIFactory.Place(loftLabel, new Vector2(0.5f, 0.5f), Vector2.one, new Vector2(6, 0), new Vector2(-8, 0));
             // timing meter
-            var meterBg = UIFactory.Panel(_panel, "meterBg", new Vector2(0.03f, 0.03f), new Vector2(0.97f, 0.13f), Vector2.zero, Vector2.zero, new Color(0, 0, 0, 0.55f));
-            _meterFill = UIFactory.Panel(meterBg, "fill", Vector2.zero, Vector2.zero, Vector2.zero, Vector2.zero, Color.green);
+            var meterBg = UIFactory.PanelBox(_panel, "meterBg", new Vector2(0.03f, 0.03f), new Vector2(0.97f, 0.13f), Vector2.zero, Vector2.zero, new Color(0, 0, 0, 0.55f));
+            _meterFill = UIFactory.PanelBox(meterBg, "fill", Vector2.zero, Vector2.zero, Vector2.zero, Vector2.zero, Color.green);
             _meterFill.anchorMin = Vector2.zero;
         }
         private void UpdateZoneTint() { /* tint handled on rebuild of buttons; minimal */ }

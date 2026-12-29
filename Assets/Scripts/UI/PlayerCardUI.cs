@@ -1,6 +1,5 @@
 using UnityEngine;
 using UnityEngine.UI;
-using ECricket.Presentation;
 
 namespace ECricket {
     /// Full player profile overlay: photo slot (licensed art drop-in), bio, styles, real career stats, form/fitness.
@@ -12,14 +11,14 @@ namespace ECricket {
         }
         private void Build(PlayerData p, System.Action onClosed, System.Action<PlayerData> onAction, string actionLabel) {
             var canvas = UIFactory.RootCanvas("PlayerCardCanvas");
-            var panel = UIFactory.Panel(canvas.transform, "p", new Vector2(0.16f, 0.1f), new Vector2(0.84f, 0.92f), Vector2.zero, Vector2.zero, UIFactory.Panel);
+            var panel = UIFactory.PanelBox(canvas.transform, "p", new Vector2(0.16f, 0.1f), new Vector2(0.84f, 0.92f), Vector2.zero, Vector2.zero, UIFactory.Panel);
             // Photo slot: optional licensed image (Assets/Art/Players/{id}.png) else initial monogram
             Sprite photo = null;
             try {
                 var tex = Resources.Load<Texture2D>("PlayerPhotos/" + p.id);
                 if (tex != null) photo = Sprite.Create(tex, new Rect(0, 0, tex.width, tex.height), Vector2.one * 0.5f);
             } catch { }
-            var photoPanel = UIFactory.Panel(panel, "photo", new Vector2(0.02f, 0.55f), new Vector2(0.24f, 0.92f), Vector2.zero, Vector2.zero, UIFactory.PanelLight);
+            var photoPanel = UIFactory.PanelBox(panel, "photo", new Vector2(0.02f, 0.55f), new Vector2(0.24f, 0.92f), Vector2.zero, Vector2.zero, UIFactory.PanelLight);
             if (photo != null) {
                 var imgGo = new GameObject("img", typeof(Image));
                 var img = imgGo.GetComponent<Image>();

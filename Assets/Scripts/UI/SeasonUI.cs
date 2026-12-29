@@ -1,6 +1,5 @@
 using UnityEngine;
 using UnityEngine.UI;
-using ECricket.Presentation;
 
 namespace ECricket {
     /// Season hub: fixtures + play/sim, points table, leaderboards, league history, playoffs.
@@ -18,7 +17,7 @@ namespace ECricket {
         private void Build() {
             if (_canvas != null) Destroy(_canvas.gameObject);
             _canvas = UIFactory.RootCanvas("SeasonCanvas");
-            var bg = UIFactory.Panel(_canvas.transform, "bg", Vector2.zero, Vector2.one, Vector2.zero, Vector2.zero, new Color(0.03f, 0.05f, 0.09f));
+            var bg = UIFactory.PanelBox(_canvas.transform, "bg", Vector2.zero, Vector2.one, Vector2.zero, Vector2.zero, new Color(0.03f, 0.05f, 0.09f));
             var title = UIFactory.Label(bg, "title", Localizer.I.T("season") + " " + GameManager.I.Season.year, 44, TextAnchor.MiddleLeft, UIFactory.Accent);
             UIFactory.Place(title, new Vector2(0.02f, 0.9f), new Vector2(0.5f, 0.99f), new Vector2(16, 0), Vector2.zero);
             // tabs
@@ -30,7 +29,7 @@ namespace ECricket {
                     new Vector2(0.3f + i * 0.175f, 0.9f), new Vector2(0.3f + i * 0.175f + 0.17f, 0.985f), Vector2.zero, Vector2.zero,
                     () => { _tab = tabs[ti]; Build(); }, _tab == tabs[i] ? UIFactory.Accent : UIFactory.PanelLight, 22);
             }
-            var body = UIFactory.Panel(bg, "body", new Vector2(0.02f, 0.12f), new Vector2(0.98f, 0.88f), Vector2.zero, Vector2.zero, new Color(0, 0, 0, 0.15f));
+            var body = UIFactory.PanelBox(bg, "body", new Vector2(0.02f, 0.12f), new Vector2(0.98f, 0.88f), Vector2.zero, Vector2.zero, new Color(0, 0, 0, 0.15f));
             RectTransform content;
             UIFactory.ScrollList(body, "list", Vector2.zero, Vector2.one, new Vector2(8, 8), new Vector2(-8, -8), out content);
             float y = 0f;
@@ -78,7 +77,7 @@ namespace ECricket {
                 var f = season.fixtures[i];
                 if (f.result != null) continue;
                 bool userIn = f.home == GameManager.I.UserTeamId || f.away == GameManager.I.UserTeamId;
-                var row = UIFactory.Panel(content, "f" + i, new Vector2(0, 1), Vector2.one, new Vector2(0, -y - 44), new Vector2(0, -y), userIn ? new Color(1f, 0.45f, 0.08f, 0.15f) : new Color(1, 1, 1, 0.04f));
+                var row = UIFactory.PanelBox(content, "f" + i, new Vector2(0, 1), Vector2.one, new Vector2(0, -y - 44), new Vector2(0, -y), userIn ? new Color(1f, 0.45f, 0.08f, 0.15f) : new Color(1, 1, 1, 0.04f));
                 var lbl = UIFactory.Label(row, "l", "MD " + f.round + (f.playoff ? "  " + f.playoffRound : "") + "   " + Short(f.home) + " " + Localizer.I.T("vs") + " " + Short(f.away) + "   @ " + f.venue, 26);
                 UIFactory.Place(lbl, Vector2.zero, Vector2.one, new Vector2(12, 0), new Vector2(-12, 0));
                 y += 46f; shown++;
@@ -89,7 +88,7 @@ namespace ECricket {
             var season = GameManager.I.Season;
             var st = season.Standings();
             float y = 0f;
-            var head = UIFactory.Panel(content, "h", new Vector2(0, 1), Vector2.one, new Vector2(0, -y - 36), new Vector2(0, -y), new Color(1, 1, 1, 0.08f));
+            var head = UIFactory.PanelBox(content, "h", new Vector2(0, 1), Vector2.one, new Vector2(0, -y - 36), new Vector2(0, -y), new Color(1, 1, 1, 0.08f));
             var hl = UIFactory.Label(head, "l", "#  Team                          P   W   L  NR  Pts    NRR", 24, TextAnchor.MiddleLeft, UIFactory.Dim);
             UIFactory.Place(hl, Vector2.zero, Vector2.one, new Vector2(12, 0), new Vector2(-12, 0));
             y += 40f;
@@ -97,7 +96,7 @@ namespace ECricket {
             foreach (var id in st) {
                 var r = season.Row(id);
                 var team = GameDatabase.I.Team(id);
-                var row = UIFactory.Panel(content, "r" + id, new Vector2(0, 1), Vector2.one, new Vector2(0, -y - 36), new Vector2(0, -y),
+                var row = UIFactory.PanelBox(content, "r" + id, new Vector2(0, 1), Vector2.one, new Vector2(0, -y - 36), new Vector2(0, -y),
                     rank <= 4 ? new Color(0.2f, 0.9f, 0.4f, 0.08f) : new Color(1, 1, 1, 0.04f));
                 var lbl = UIFactory.Label(row, "l", string.Format("{0,2}  {1,-28} {2,3} {3,3} {4,3} {5,3} {6,4}  {7,7}", rank, team != null ? team.name : id, r.played, r.won, r.lost, r.nr, r.points, r.Nrr.ToString("+0.000;-0.000")), 24);
                 UIFactory.Place(lbl, Vector2.zero, Vector2.one, new Vector2(12, 0), new Vector2(-12, 0));
@@ -117,7 +116,7 @@ namespace ECricket {
             y += 40f;
             for (int i = 0; i < System.Math.Min(10, runs.Count); i++) {
                 var l = runs[i];
-                var row = UIFactory.Panel(content, "o" + i, new Vector2(0, 1), Vector2.one, new Vector2(0, -y - 34), new Vector2(0, -y), new Color(1, 1, 1, 0.04f));
+                var row = UIFactory.PanelBox(content, "o" + i, new Vector2(0, 1), Vector2.one, new Vector2(0, -y - 34), new Vector2(0, -y), new Color(1, 1, 1, 0.04f));
                 var lbl = UIFactory.Label(row, "l", (i + 1) + ".  " + NameOf(l.playerId) + " — " + l.runs + " " + Localizer.I.T("runs") + " (SR " + l.BatSR.ToString("0") + ")", 24);
                 UIFactory.Place(lbl, Vector2.zero, Vector2.one, new Vector2(12, 0), new Vector2(-12, 0));
                 y += 36f;
@@ -127,7 +126,7 @@ namespace ECricket {
             y += 40f;
             for (int i = 0; i < System.Math.Min(10, wkts.Count); i++) {
                 var l = wkts[i];
-                var row = UIFactory.Panel(content, "p" + i, new Vector2(0, 1), Vector2.one, new Vector2(0, -y - 34), new Vector2(0, -y), new Color(1, 1, 1, 0.04f));
+                var row = UIFactory.PanelBox(content, "p" + i, new Vector2(0, 1), Vector2.one, new Vector2(0, -y - 34), new Vector2(0, -y), new Color(1, 1, 1, 0.04f));
                 var lbl = UIFactory.Label(row, "l", (i + 1) + ".  " + NameOf(l.playerId) + " — " + l.wickets + " " + Localizer.I.T("wickets") + " (econ " + l.BowlEcon.ToString("0.00") + ")", 24);
                 UIFactory.Place(lbl, Vector2.zero, Vector2.one, new Vector2(12, 0), new Vector2(-12, 0));
                 y += 36f;
@@ -169,7 +168,7 @@ namespace ECricket {
                     object m, w, l, nr, p;
                     rd.TryGetValue("m", out m); rd.TryGetValue("w", out w); rd.TryGetValue("l", out l); rd.TryGetValue("nr", out nr); rd.TryGetValue("pts", out p);
                     string nrr = MiniJson.AsString(GetPath(rd, "nrr"));
-                    var row = UIFactory.Panel(content, "hp" + tm, new Vector2(0, 1), Vector2.one, new Vector2(0, -y - 32), new Vector2(0, -y), new Color(1, 1, 1, 0.04f));
+                    var row = UIFactory.PanelBox(content, "hp" + tm, new Vector2(0, 1), Vector2.one, new Vector2(0, -y - 32), new Vector2(0, -y), new Color(1, 1, 1, 0.04f));
                     var lbl = UIFactory.Label(row, "l", Short(tm) + "   M" + MiniJson.AsFloat(m) + "  W" + MiniJson.AsFloat(w) + "  L" + MiniJson.AsFloat(l) + "  NR" + MiniJson.AsFloat(nr) + "  Pts " + MiniJson.AsFloat(p) + "  " + nrr, 24);
                     UIFactory.Place(lbl, Vector2.zero, Vector2.one, new Vector2(12, 0), new Vector2(-12, 0));
                     y += 34f;

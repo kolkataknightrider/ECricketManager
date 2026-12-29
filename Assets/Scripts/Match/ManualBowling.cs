@@ -1,7 +1,6 @@
 using System.Collections.Generic;
 using UnityEngine;
 using UnityEngine.UI;
-using ECricket.Presentation;
 
 namespace ECricket {
     /// Touch UI for manual bowling: delivery type, line/length pad, power/accuracy meter.
@@ -27,7 +26,7 @@ namespace ECricket {
         private void Build(System.Action<BallInput> onDone, List<DeliveryDTO> options) {
             _onDone = onDone;
             _canvas = UIFactory.RootCanvas("ManualBowlCanvas");
-            _panel = UIFactory.Panel(_canvas.transform, "bowlPanel", new Vector2(0.06f, 0.08f), new Vector2(0.94f, 0.5f), Vector2.zero, Vector2.zero, UIFactory.Panel);
+            _panel = UIFactory.PanelBox(_canvas.transform, "bowlPanel", new Vector2(0.06f, 0.08f), new Vector2(0.94f, 0.5f), Vector2.zero, Vector2.zero, UIFactory.Panel);
             var title = UIFactory.Label(_panel, "t", "YOUR BOWLING — pick delivery, line & length, then tap when the meter hits green", 26, TextAnchor.UpperLeft, UIFactory.Accent);
             UIFactory.Place(title, new Vector2(0, 0.86f), Vector2.one, new Vector2(14, 6), new Vector2(-8, 0));
             // delivery chips
@@ -56,8 +55,8 @@ namespace ECricket {
             // power meter
             _meterLabel = UIFactory.Label(_panel, "mlabel", "TAP TO SET POWER", 26, TextAnchor.MiddleCenter, UIFactory.TextC);
             UIFactory.Place(_meterLabel, new Vector2(0.02f, 0.1f), new Vector2(0.32f, 0.2f), Vector2.zero, Vector2.zero);
-            var meterBg = UIFactory.Panel(_panel, "meterBg", new Vector2(0.02f, 0.02f), new Vector2(0.32f, 0.1f), Vector2.zero, Vector2.zero, new Color(0, 0, 0, 0.5f));
-            _meterFill = UIFactory.Panel(meterBg, "meterFill", Vector2.zero, Vector2.zero, Vector2.zero, Vector2.zero, Color.green);
+            var meterBg = UIFactory.PanelBox(_panel, "meterBg", new Vector2(0.02f, 0.02f), new Vector2(0.32f, 0.1f), Vector2.zero, Vector2.zero, new Color(0, 0, 0, 0.5f));
+            _meterFill = UIFactory.PanelBox(meterBg, "meterFill", Vector2.zero, Vector2.zero, Vector2.zero, Vector2.zero, Color.green);
             _meterFill.anchorMin = Vector2.zero;
             var goBtn = UIFactory.TextButton(_panel, "go", "BOWL", new Vector2(0.8f, 0.02f), new Vector2(0.98f, 0.2f), Vector2.zero, Vector2.zero, () => Confirm(), Color.green, 34);
             _meterRunning = true;

@@ -73,6 +73,15 @@ jobs:
               ls -la /project/build/Android/
             '
 
+      - name: Upload Unity build log (on failure)
+        if: failure()
+        uses: actions/upload-artifact@v4
+        with:
+          name: unity-build-log
+          path: unity_build.log
+          if-no-files-found: ignore
+          retention-days: 7
+
       - name: Upload APK artifact
         uses: actions/upload-artifact@v4
         with:

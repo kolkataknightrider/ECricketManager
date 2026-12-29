@@ -1,6 +1,5 @@
 using UnityEngine;
 using UnityEngine.UI;
-using ECricket.Presentation;
 
 namespace ECricket {
     /// Boot + main menu. Ensures managers exist, offers Continue / New Career / Settings.
@@ -38,7 +37,7 @@ namespace ECricket {
         }
         private void Build() {
             _canvas = UIFactory.RootCanvas("MainMenuCanvas");
-            var bg = UIFactory.Panel(_canvas.transform, "bg", Vector2.zero, Vector2.one, Vector2.zero, Vector2.zero, new Color(0.03f, 0.05f, 0.09f));
+            var bg = UIFactory.PanelBox(_canvas.transform, "bg", Vector2.zero, Vector2.one, Vector2.zero, Vector2.zero, new Color(0.03f, 0.05f, 0.09f));
             var title = UIFactory.Label(bg, "title", "ECRICKET MANAGER™", 92, TextAnchor.MiddleCenter, UIFactory.Accent);
             UIFactory.Place(title, new Vector2(0.15f, 0.72f), new Vector2(0.85f, 0.9f), Vector2.zero, Vector2.zero);
             var sub = UIFactory.Label(bg, "sub", "IPL Edition · Season 2026 · " + GameConfig.Version, 30, TextAnchor.MiddleCenter, UIFactory.Dim);
@@ -82,7 +81,7 @@ namespace ECricket {
         }
         private void ShowTeamSelect() {
             var canvas = UIFactory.RootCanvas("TeamSelect");
-            var panel = UIFactory.Panel(canvas.transform, "p", new Vector2(0.08f, 0.12f), new Vector2(0.92f, 0.92f), Vector2.zero, Vector2.zero, UIFactory.Panel);
+            var panel = UIFactory.PanelBox(canvas.transform, "p", new Vector2(0.08f, 0.12f), new Vector2(0.92f, 0.92f), Vector2.zero, Vector2.zero, UIFactory.Panel);
             var title = UIFactory.Label(panel, "t", Localizer.I.T("select_team") + " — " + Localizer.I.T("team_select_hint"), 36, TextAnchor.MiddleCenter, UIFactory.Accent);
             UIFactory.Place(title, new Vector2(0, 0.92f), Vector2.one, Vector2.zero, Vector2.zero);
             RectTransform content;

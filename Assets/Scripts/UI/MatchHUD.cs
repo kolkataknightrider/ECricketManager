@@ -1,6 +1,5 @@
 using UnityEngine;
 using UnityEngine.UI;
-using ECricket.Presentation;
 
 namespace ECricket {
     /// In-match HUD: IPL-style score bug, ball-by-ball ticker, mode switch, scorecard popup.
@@ -22,7 +21,7 @@ namespace ECricket {
         private void Build(MatchEngine eng, System.Action<bool> osb, System.Action<bool> osbw) {
             _eng = eng; _onSwitchBat = osb; _onSwitchBowl = osbw;
             _canvas = UIFactory.RootCanvas("MatchHUDCanvas");
-            var top = UIFactory.Panel(_canvas.transform, "bug", new Vector2(0.2f, 0.88f), new Vector2(0.8f, 0.985f), Vector2.zero, Vector2.zero, UIFactory.Panel);
+            var top = UIFactory.PanelBox(_canvas.transform, "bug", new Vector2(0.2f, 0.88f), new Vector2(0.8f, 0.985f), Vector2.zero, Vector2.zero, UIFactory.Panel);
             _scoreBug = UIFactory.Label(top, "score", "", 34, TextAnchor.MiddleLeft, Color.white);
             UIFactory.Place(_scoreBug, new Vector2(0.01f, 0), new Vector2(0.35f, 1), new Vector2(10, 0), Vector2.zero);
             _batters = UIFactory.Label(top, "batters", "", 22, TextAnchor.MiddleLeft);
@@ -32,12 +31,12 @@ namespace ECricket {
             _target = UIFactory.Label(top, "tgt", "", 24, TextAnchor.MiddleRight, UIFactory.Accent);
             UIFactory.Place(_target, new Vector2(0.86f, 0), new Vector2(0.99f, 1), new Vector2(0, 0), new Vector2(-8, 0));
 
-            var tickerPanel = UIFactory.Panel(_canvas.transform, "ticker", new Vector2(0.2f, 0.815f), new Vector2(0.8f, 0.875f), Vector2.zero, Vector2.zero, UIFactory.PanelLight);
+            var tickerPanel = UIFactory.PanelBox(_canvas.transform, "ticker", new Vector2(0.2f, 0.815f), new Vector2(0.8f, 0.875f), Vector2.zero, Vector2.zero, UIFactory.PanelLight);
             _ticker = UIFactory.Label(tickerPanel, "t", "", 24, TextAnchor.MiddleCenter);
             UIFactory.Place(_ticker, Vector2.zero, Vector2.one, new Vector2(10, 0), new Vector2(-10, 0));
 
             // bottom control bar
-            var bar = UIFactory.Panel(_canvas.transform, "ctrl", new Vector2(0.2f, 0.005f), new Vector2(0.8f, 0.08f), Vector2.zero, Vector2.zero, new Color(0, 0, 0, 0.35f));
+            var bar = UIFactory.PanelBox(_canvas.transform, "ctrl", new Vector2(0.2f, 0.005f), new Vector2(0.8f, 0.08f), Vector2.zero, Vector2.zero, new Color(0, 0, 0, 0.35f));
             UIFactory.TextButton(bar, "modeBat", "", new Vector2(0.01f, 0.15f), new Vector2(0.24f, 0.85f), Vector2.zero, Vector2.zero,
                 () => { UserBatsManually = !UserBatsManually; if (_onSwitchBat != null) _onSwitchBat(UserBatsManually); RefreshModeLabels(); }, UIFactory.PanelLight, 24);
             UIFactory.TextButton(bar, "modeBowl", "", new Vector2(0.25f, 0.15f), new Vector2(0.48f, 0.85f), Vector2.zero, Vector2.zero,
@@ -79,7 +78,7 @@ namespace ECricket {
                 : Localizer.I.T("target") + " " + inn.target + " · " + Localizer.I.T("need") + " " + inn.RunsNeeded + " (" + Mathf.CeilToInt(inn.RequiredRR) + ")";
         }
         private void ShowScorecard() {
-            var popup = UIFactory.Panel(_canvas.transform, "card", new Vector2(0.18f, 0.1f), new Vector2(0.82f, 0.78f), Vector2.zero, Vector2.zero, UIFactory.Panel);
+            var popup = UIFactory.PanelBox(_canvas.transform, "card", new Vector2(0.18f, 0.1f), new Vector2(0.82f, 0.78f), Vector2.zero, Vector2.zero, UIFactory.Panel);
             var close = UIFactory.TextButton(popup, "x", "X", new Vector2(0.93f, 0.9f), new Vector2(0.99f, 0.99f), Vector2.zero, Vector2.zero, () => { Destroy(popup.gameObject); }, UIFactory.Accent, 24);
             RectTransform content;
             UIFactory.ScrollList(popup, "list", new Vector2(0, 0), Vector2.one, new Vector2(10, 10), new Vector2(-10, -50), out content);
@@ -89,7 +88,7 @@ namespace ECricket {
                 var p = GameDatabase.I.Player(kv.Key);
                 int balls; inn.batterBalls.TryGetValue(kv.Key, out balls);
                 bool outFlag; inn.batterOut.TryGetValue(kv.Key, out outFlag);
-                var row = UIFactory.Panel(content, "b" + kv.Key, new Vector2(0, 1), Vector2.one, new Vector2(0, -y - 34), new Vector2(0, -y), new Color(1, 1, 1, 0.05f));
+                var row = UIFactory.PanelBox(content, "b" + kv.Key, new Vector2(0, 1), Vector2.one, new Vector2(0, -y - 34), new Vector2(0, -y), new Color(1, 1, 1, 0.05f));
                 var lbl = UIFactory.Label(row, "l", (p != null ? p.name : kv.Key) + "  " + kv.Value + " (" + balls + ")" + (outFlag ? "  out" : "  not out"), 24);
                 UIFactory.Place(lbl, Vector2.zero, Vector2.one, new Vector2(10, 0), new Vector2(-10, 0));
                 y += 36f;
@@ -99,7 +98,7 @@ namespace ECricket {
                 var p = GameDatabase.I.Player(kv.Key);
                 int balls; inn.bowlerBalls.TryGetValue(kv.Key, out balls);
                 int runs; inn.bowlerRuns.TryGetValue(kv.Key, out runs);
-                var row = UIFactory.Panel(content, "w" + kv.Key, new Vector2(0, 1), Vector2.one, new Vector2(0, -y - 34), new Vector2(0, -y), new Color(1, 1, 1, 0.05f));
+                var row = UIFactory.PanelBox(content, "w" + kv.Key, new Vector2(0, 1), Vector2.one, new Vector2(0, -y - 34), new Vector2(0, -y), new Color(1, 1, 1, 0.05f));
                 var lbl = UIFactory.Label(row, "l", (p != null ? p.name : kv.Key) + "  " + kv.Value + "/" + runs + " (" + (balls / 6) + "." + (balls % 6) + " ov)", 24, TextAnchor.MiddleLeft, UIFactory.Dim);
                 UIFactory.Place(lbl, Vector2.zero, Vector2.one, new Vector2(10, 0), new Vector2(-10, 0));
                 y += 36f;

@@ -2,8 +2,6 @@ using System.Collections;
 using System.Collections.Generic;
 using UnityEngine;
 using UnityEngine.UI;
-using ECricket.Presentation;
-using ECricket.Management;
 
 namespace ECricket {
     /// Auction scene controller: 3D room + live bidding UI. User bids for their franchise,
@@ -48,7 +46,7 @@ namespace ECricket {
             }
         }
         private System.Collections.IEnumerator EmptyPoolChoice() {
-            var panel = UIFactory.Panel(_canvas.transform, "choice", new Vector2(0.25f, 0.3f), new Vector2(0.75f, 0.75f), Vector2.zero, Vector2.zero, UIFactory.Panel);
+            var panel = UIFactory.PanelBox(_canvas.transform, "choice", new Vector2(0.25f, 0.3f), new Vector2(0.75f, 0.75f), Vector2.zero, Vector2.zero, UIFactory.Panel);
             var t = UIFactory.Label(panel, "t", "Squads loaded with real IPL 2026 rosters.", 30, TextAnchor.MiddleCenter);
             UIFactory.Place(t, new Vector2(0, 0.75f), Vector2.one, Vector2.zero, Vector2.zero);
             var t2 = UIFactory.Label(panel, "t2", "Run a full league auction instead?\n(Every franchise keeps its top 6; the rest enter the pool)", 24, TextAnchor.MiddleCenter, UIFactory.Dim);
@@ -84,7 +82,7 @@ namespace ECricket {
 
         private void BuildUI() {
             _canvas = UIFactory.RootCanvas("AuctionCanvas");
-            var panel = UIFactory.Panel(_canvas.transform, "p", new Vector2(0.02f, 0.1f), new Vector2(0.42f, 0.96f), Vector2.zero, Vector2.zero, new Color(0.03f, 0.04f, 0.08f, 0.8f));
+            var panel = UIFactory.PanelBox(_canvas.transform, "p", new Vector2(0.02f, 0.1f), new Vector2(0.42f, 0.96f), Vector2.zero, Vector2.zero, new Color(0.03f, 0.04f, 0.08f, 0.8f));
             var head = UIFactory.Label(panel, "h", Localizer.I.T("auction_house"), 34, TextAnchor.MiddleCenter, UIFactory.Accent);
             UIFactory.Place(head, new Vector2(0, 0.92f), Vector2.one, Vector2.zero, Vector2.zero);
             _lotName = UIFactory.Label(panel, "ln", "—", 36, TextAnchor.MiddleLeft);
@@ -171,7 +169,7 @@ namespace ECricket {
             for (int i = System.Math.Max(0, hist.Count - 8); i < hist.Count; i++) {
                 var parts = hist[i].Split('|');
                 var t = GameDatabase.I.Team(parts[0]);
-                var row = UIFactory.Panel(_feedContent, "h" + i, new Vector2(0, 1), Vector2.one, new Vector2(0, -y - 26), new Vector2(0, -y), new Color(1, 1, 1, 0.05f));
+                var row = UIFactory.PanelBox(_feedContent, "h" + i, new Vector2(0, 1), Vector2.one, new Vector2(0, -y - 26), new Vector2(0, -y), new Color(1, 1, 1, 0.05f));
                 var lbl = UIFactory.Label(row, "l", (t != null ? t.shortName : parts[0]) + " — " + ContractManager.Cr(float.Parse(parts[1])), 20);
                 UIFactory.Place(lbl, Vector2.zero, Vector2.one, new Vector2(8, 0), new Vector2(-8, 0));
                 y += 28f;

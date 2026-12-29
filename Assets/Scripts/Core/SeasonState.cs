@@ -130,7 +130,7 @@ namespace ECricket {
         }
 
         /// Returns next playoff fixture to create after current one resolves, or null when season complete.
-        public Fixture AfterPlayoffResult(GameDatabase db, MatchResult r) {
+        public Fixture AfterPlayoffResult(MatchResult r, GameDatabase db) {
             var current = fixtures[nextMatchIndex];
             string w = r.winner, l = r.winner == current.home ? current.away : current.home;
             var st = Standings();

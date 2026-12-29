@@ -1,6 +1,5 @@
 using System.Collections.Generic;
 using UnityEngine;
-using ECricket.Presentation;
 
 namespace ECricket {
     /// 3D auction room: stage, auctioneer with gavel animation, 10 team tables with reps,
