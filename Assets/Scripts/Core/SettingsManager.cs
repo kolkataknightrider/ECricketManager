@@ -48,7 +48,7 @@ namespace ECricket {
 
         public void ApplyAll() {
             Application.targetFrameRate = Data.fpsCap;
-            QualitySettings.shadows = Data.performanceMode ? ShadowQuality.Disable : ShadowQuality.All;
+            QualitySettings.shadows = Data.performanceMode ? UnityEngine.ShadowQuality.Disable : UnityEngine.ShadowQuality.All;
             AudioListener.volume = Data.masterVolume;
 #if ECRM_URP
             ApplyURP();
@@ -81,9 +81,7 @@ namespace ECricket {
             a.renderScale = scale;
             a.msaaSampleCount = msaa;
             a.supportsHDR = !Data.performanceMode;
-            a.shadowDistance = shadows ? (shadowDist == 2 ? 220f : 120f) : 0f;
-            a.mainLightShadowsSupported = shadows;
-            a.additionalLightsShadowsSupported = false;
+            a.shadowDistance = shadows ? (shadowDist == 2 ? 220f : 120f) : 0f;  // 0 => shadows effectively off
             return a;
         }
 #endif
