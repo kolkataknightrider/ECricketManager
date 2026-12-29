@@ -22,7 +22,7 @@ namespace ECricket.EditorTools {
                 var cam = camGo.AddComponent<Camera>();
                 camGo.tag = "MainCamera";
                 cam.backgroundColor = new Color(0.03f, 0.05f, 0.09f);
-                cam.clearFlags = CameraClearFlags.Solid;
+                cam.clearFlags = CameraClearFlags.SolidColor;
                 var lightGo = new GameObject("SceneLight");
                 var dl = lightGo.AddComponent<Light>();
                 dl.type = LightType.Directional; dl.intensity = 1f; dl.shadows = LightShadows.Soft;

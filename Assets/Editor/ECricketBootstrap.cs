@@ -67,7 +67,7 @@ namespace ECricket.EditorTools {
             PlayerSettings.Android.minSdkVersion = AndroidSdkVersions.AndroidApiLevel24;
             PlayerSettings.Android.targetSdkVersion = AndroidSdkVersions.AndroidApiLevel34;
             PlayerSettings.Android.useCustomKeystore = false;   // debug-signed => directly installable
-            PlayerSettings.Android.buildAppBundle = false;      // APK, not AAB
+            // buildAppBundle: API removed in Unity 6; default false => APK, not AAB
             PlayerSettings.SetScriptingBackend(BuildTargetGroup.Android, ScriptingImplementation.IL2CPP);
             PlayerSettings.Android.targetArchitectures = AndroidArchitecture.ARMv7 | AndroidArchitecture.ARM64;
             PlayerSettings.runInBackground = false;
@@ -131,10 +131,21 @@ namespace ECricket.EditorTools {
                 else Debug.LogWarning("[ECricket] Shader not found for preload: " + n);
             }
             if (list.Count > 0) {
-                var existing = GraphicsSettings.preloadedShaders != null ? new List<Shader>(GraphicsSettings.preloadedShaders) : new List<Shader>();
-                foreach (var s in list) if (!existing.Contains(s)) existing.Add(s);
-                GraphicsSettings.preloadedShaders = existing.ToArray();
-                Debug.Log("[ECricket] Preloaded " + list.Count + " shaders for runtime Shader.Find().");
+                try {
+                    var prop = typeof(GraphicsSettings).GetProperty("preloadedShaders");
+                    if (prop != null && prop.CanWrite) {
+                        var cur = prop.GetValue(null, null) as System.Collections.IEnumerable;
+                        var existing = new List<Shader>();
+                        if (cur != null) foreach (var o in cur) if (o is Shader sh) existing.Add(sh);
+                        foreach (var s in list) if (!existing.Contains(s)) existing.Add(s);
+                        prop.SetValue(null, existing.ToArray(), null);
+                        Debug.Log("[ECricket] Preloaded " + list.Count + " shaders for runtime Shader.Find().");
+                    } else {
+                        Debug.LogWarning("[ECricket] preloadedShaders API unavailable on this Unity version — skipped.");
+                    }
+                } catch (System.Exception e) {
+                    Debug.LogWarning("[ECricket] shader preload skipped: " + e.Message);
+                }
             }
         }
 
