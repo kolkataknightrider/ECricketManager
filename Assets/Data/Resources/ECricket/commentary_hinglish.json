@@ -1,0 +1,209 @@
+{
+ "matchStart": [
+  "Namaskar doston! {venue} se live \u2014 {teamA} aur {teamB} ki badi takkar!",
+  "{venue} mein bhare hue stadium ke saamne {teamA} aur {teamB} aamne-saamne!",
+  "Aaj ki raat, {teamA} banaam {teamB} \u2014 match shuru hone waala hai!"
+ ],
+ "tossWinBat": [
+  "{captain} ne toss jeeta, {team} pehle batting karega.",
+  "Toss {team} ke naam \u2014 {captain} ne bat first chuna."
+ ],
+ "tossWinBowl": [
+  "{captain} ne toss jeeta aur {team} pehle bowling karega.",
+  "Toss jeet ke {team} bowl pehle aayegi \u2014 {captain} ka decision!"
+ ],
+ "firstBall": [
+  "Toh chaliye, match shuru! Pehli ball {venue} par!",
+  "Pehli ball \u2014 dono teams ke liye bada moment!"
+ ],
+ "dot": [
+  "Bach gaye! {bowler} ki shaandaar delivery \u2014 koi run nahi.",
+  "Dot ball \u2014 {bowler} pressure banaye hue hai.",
+  "Achhi ball, run nahi bana.",
+  "Fielding ne bachaya \u2014 koi run nahi.",
+  "{batter} ko chhootne nahi de rahe \u2014 pressure badhta ja raha hai."
+ ],
+ "single": [
+  "Ek run {batter} ke naam.",
+  "Aaram se ek single.",
+  "Gap mein daala, single le liya.",
+  "Jaldi ka single \u2014 doosri end par pahunch gaye."
+ ],
+ "two": [
+  "Do runs \u2014 achhi running {batter} ki!",
+  "Gap mein chhua, aaram se do runs.",
+  "Doosra bhi chura liya \u2014 two runs!"
+ ],
+ "three": [
+  "Wah! Tez running \u2014 teen runs!",
+  "Deep mein gayi ball, teen runs ke liye daudte hain!"
+ ],
+ "four": [
+  "CHAUKA! Kya shot maara {batter} ne!",
+  "Boundary par! Four runs {batter} ke naam!",
+  "Perfect timing \u2014 chauka!",
+  "FOUR! Fielder kuch nahi kar paaya.",
+  "Shot! Gap dhoondh nikala aur boundary par pahunchi ball!"
+ ],
+ "six": [
+  "CHHAKKA! {batter} ne bhej diya udhar!",
+  "Stadium ke bahar! {batter} ka six \u2014 kya maara hai!",
+  "SIX! Poori crowd khadi ho gayi!",
+  "CHHAKKA! {batter} ka clean hit!",
+  "Doosre floor mein gayi ball \u2014 {batter} ka six!"
+ ],
+ "fifty": [
+  "FIFTY! {batter} ne {balls} ball mein half-century poora ki!",
+  "{batter} ne bat uthaaya \u2014 fifty poore ho gayi!"
+ ],
+ "hundred": [
+  "SHATAK! {batter} ka century \u2014 kya shaandaar paari!",
+  "Kya shaandaar paari! {batter} ka hundred!"
+ ],
+ "wicketBowled": [
+  "BOLD! {bowler} ne {batter} ki stumps uda di!",
+  "Gilli ja chuki hai! {bowler} ne kamaal ki ball daali!",
+  "CLEAN BOWLED! {bowler} kamaal kar gaye!"
+ ],
+ "wicketCaught": [
+  "CAUGHT! {fielder} ne pakad liya \u2014 {batter} out!",
+  "Seedha {fielder} ke haath mein \u2014 {batter} ko jaana padega!",
+  "Kya catch liya {fielder} ne! {bowler} ko mila wicket!"
+ ],
+ "wicketCaughtBehind": [
+  "KINARE par lag gayi aur keeper ne le liya \u2014 {batter} out!",
+  "Edge gayi, keeper ke haathon mein \u2014 bahar!"
+ ],
+ "wicketLBW": [
+  "BAADA APPEAL... aur uthi ungli! {batter} LBW out!",
+  "Stumps ke aage phans gaye \u2014 {batter} ko jaana padega!"
+ ],
+ "wicketRunOut": [
+  "RUN OUT! {fielder} kamaal \u2014 seedha nishaana!",
+  "Galti ho gayi running mein \u2014 {batter} {fielder} ke nishaane par out!"
+ ],
+ "wicketStumped": [
+  "STUMPED! Keeper ki bijli jaisi chaal \u2014 {batter} out!",
+  "Flight mein galat padhe aur stumped \u2014 {bowler} ne dhoka de diya!"
+ ],
+ "wicketBowledYorker": [
+  "YORKER! {bowler} ne toe-crusher nishaana aur {batter} bold!",
+  "Tez yorker \u2014 stumps har jagah bikhar gaye!"
+ ],
+ "hatTrickBall": [
+  "Hat-trick ki ball! Poora stadium thaam ke dekh raha hai!",
+  "Yeh hat-trick ki delivery hai \u2014 kya {bowler} itihaas banayenge?"
+ ],
+ "maidenOver": [
+  "{bowler} ka maiden over \u2014 shaandaar control.",
+  "Chhe dot balls \u2014 {bowler} ne dabao banaye rakha."
+ ],
+ "spellBreak": [
+  "{bowler} ki spell khatam \u2014 behtareen figures.",
+  "Bowling change ho rahi hai."
+ ],
+ "bouncer": [
+  "Short ball \u2014 {batter} bach gaye.",
+  "Bouncer! Crowd ki cheekhein \u2014 {batter} ko bachna pada."
+ ],
+ "yorker": [
+  "Death overs mein bachaaya \u2014 {bowler} ka behtareen yorker.",
+  "Stumps ki neev par seedhi, tez ball!"
+ ],
+ "noBall": [
+  "NO BALL! Line cross ho gayi \u2014 free hit milega!",
+  "No ball \u2014 ek extra run aur free hit!"
+ ],
+ "wide": [
+  "Wide \u2014 {bowler} ko wapas laani padegi.",
+  "Leg side se bahar \u2014 wide call."
+ ],
+ "droppedCatch": [
+  "CHHOOT GAYA! {fielder} ne pakadne se chhod diya \u2014 {batter} bach gaye!",
+  "Catch chhoot gaya! Yeh bada chance tha!"
+ ],
+ "droppedCatchBig": [
+  "YAQEEN NAHI HOTA \u2014 CATCH CHHOOT GAYA! Match badal ja sakta hai!"
+ ],
+ "missField": [
+  "Deep mein misfield \u2014 ek extra run cheen liya.",
+  "Boundary par phisal gayi ball \u2014 extra runs!"
+ ],
+ "lastOver": [
+  "Aakhri over \u2014 {runs} chahiye! Stadium mein mahaul garam hai!",
+  "Last over ka drama \u2014 {venue} mein!"
+ ],
+ "needs10": [
+  "{team} ko {balls} ball mein {runs} chahiye \u2014 match piicha ja raha hai!",
+  "{runs} chahiye {balls} par \u2014 dum ghutne waala moment!"
+ ],
+ "closeFinish": [
+  "Kya finish ki taraf ja raha hai yeh match!",
+  "Ab har ball ahem hai \u2014 kya muqabla hai!"
+ ],
+ "wonBatted1st": [
+  "{winner} jeet gaye {margin} se! Bat aur ball dono mein kamaal!",
+  "Sab khatam \u2014 {winner} ne {margin} se jeeta!"
+ ],
+ "wonChasing": [
+  "{winner} ne target chase kar liya \u2014 {margin} se jeet! Jashn ka mahaul!",
+  "{winner} line paar \u2014 victory {margin} se!"
+ ],
+ "inningsBreak": [
+  "Yeh innings khatam \u2014 {team} ka score {score}.",
+  "Innings break! {team} ne {venue} par {score} banaye."
+ ],
+ "powerplay": [
+  "Powerplay khatam hua.",
+  "Ab field phail gayi hai \u2014 powerplay ke baad."
+ ],
+ "deathOvers": [
+  "Death overs shuru \u2014 ab chakke-chauke honge!",
+  "Aakhri paanch over mein dhamake hone waale hain."
+ ],
+ "auctionIntro": [
+  "{year} auction mein aapka swagat hai! Agla naam block par...",
+  "Auctioneer stage par \u2014 bidding shuru!"
+ ],
+ "auctionLot": [
+  "Agla khiladi: {player} \u2014 base price {base}!",
+  "Ab sabki nazar {player} par \u2014 base price {base}!"
+ ],
+ "bidRaise": [
+  "{team} ne {amount} lagaye!",
+  "{team} ne badha kar {amount} kiya!",
+  "{team} race mein hai \u2014 {amount}!"
+ ],
+ "goingOnce": [
+  "Ek baar...",
+  "Aur bids? Ek baar!"
+ ],
+ "goingTwice": [
+  "Do baar...",
+  "Aakhri mauka \u2014 do baar!"
+ ],
+ "sold": [
+  "BECHE GAYE! {team} ke naam, {amount} mein!",
+  "SOLD! {team} ne {player} ko {amount} mein khareeda!"
+ ],
+ "unsold": [
+  "UNSOLD. {player} {base} par bech nahi gaye.",
+  "Koi kharidaar nahi \u2014 {player} unsold."
+ ],
+ "recordBid": [
+  "RECORD bid! {amount} mein {player}!",
+  "Auction ka sabse bada daav \u2014 {amount}!"
+ ],
+ "potm": [
+  "{player} hai aaj ke Player of the Match \u2014 poori haq se!",
+  "Player of the Match ka award {player} ko."
+ ],
+ "seasonEnd": [
+  "Aur yeh season khatam! {winner} CHAMPION ban gaye!",
+  "Trophy ka waqt! {winner} ne {venue} par title uthaaya!"
+ ],
+ "celebration": [
+  "Kya pal hai yeh! Khiladi jhoom uthe hain!",
+  "Field par khushi ka mahaul \u2014 team khushiyon se bhara!"
+ ]
+}

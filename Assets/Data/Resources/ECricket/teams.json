@@ -1,0 +1,130 @@
+{
+ "meta": {
+  "statsAsOf": "Career aggregates compiled from public records; end-of-IPL-2026 figures verified via public sources for top lists & 2026 season awards; other figures as of end of IPL 2025. See docs/DATA_SOURCES.md.",
+  "squadsAsOf": "IPL 2026 mini-auction, Abu Dhabi, 16 Dec 2025 (25 players per franchise)",
+  "salaryCapNote": "Real 2026 franchise salary cap was Rs 125 crore; game default is configurable (Rs 120 crore per product spec).",
+  "captainNote": "Captains per public 2026 reports; where unreported, plausible incumbent retained. Vice-captains are in-game editable defaults."
+ },
+ "teams": [
+  {
+   "id": "CSK",
+   "name": "Chennai Super Kings",
+   "city": "Chennai",
+   "venue": "MA Chidambaram Stadium",
+   "color": "#F9CD05",
+   "color2": "#1B4EA0",
+   "shortName": "CSK",
+   "captainId": "p026",
+   "viceCaptainId": "p028",
+   "purseCr": 120.0
+  },
+  {
+   "id": "MI",
+   "name": "Mumbai Indians",
+   "city": "Mumbai",
+   "venue": "Wankhede Stadium",
+   "color": "#1B4EA0",
+   "color2": "#C6CDd4",
+   "shortName": "MI",
+   "captainId": "p054",
+   "viceCaptainId": "p052",
+   "purseCr": 120.0
+  },
+  {
+   "id": "RCB",
+   "name": "Royal Challengers Bengaluru",
+   "city": "Bengaluru",
+   "venue": "M. Chinnaswamy Stadium",
+   "color": "#D1152C",
+   "color2": "#0F0F0F",
+   "shortName": "RCB",
+   "captainId": "p002",
+   "viceCaptainId": "p001",
+   "purseCr": 120.0
+  },
+  {
+   "id": "KKR",
+   "name": "Kolkata Knight Riders",
+   "city": "Kolkata",
+   "venue": "Eden Gardens",
+   "color": "#3A225D",
+   "color2": "#F2C12E",
+   "shortName": "KKR",
+   "captainId": "p076",
+   "viceCaptainId": "p078",
+   "purseCr": 120.0
+  },
+  {
+   "id": "SRH",
+   "name": "Sunrisers Hyderabad",
+   "city": "Hyderabad",
+   "venue": "Rajiv Gandhi International Stadium",
+   "color": "#F26522",
+   "color2": "#000000",
+   "shortName": "SRH",
+   "captainId": "p112",
+   "viceCaptainId": "p101",
+   "purseCr": 120.0
+  },
+  {
+   "id": "DC",
+   "name": "Delhi Capitals",
+   "city": "Delhi",
+   "venue": "Arun Jaitley Stadium",
+   "color": "#17449B",
+   "color2": "#EF1B23",
+   "shortName": "DC",
+   "captainId": "p152",
+   "viceCaptainId": "p151",
+   "purseCr": 120.0
+  },
+  {
+   "id": "PBKS",
+   "name": "Punjab Kings",
+   "city": "New Chandigarh",
+   "venue": "Maharaja Yadavindra Singh Stadium",
+   "color": "#D71920",
+   "color2": "#A7A9AC",
+   "shortName": "PBKS",
+   "captainId": "p226",
+   "viceCaptainId": "p227",
+   "purseCr": 120.0
+  },
+  {
+   "id": "RR",
+   "name": "Rajasthan Royals",
+   "city": "Jaipur",
+   "venue": "Sawai Mansingh Stadium",
+   "color": "#E01E85",
+   "color2": "#0F2C64",
+   "shortName": "RR",
+   "captainId": "p128",
+   "viceCaptainId": "p126",
+   "purseCr": 120.0
+  },
+  {
+   "id": "GT",
+   "name": "Gujarat Titans",
+   "city": "Ahmedabad",
+   "venue": "Narendra Modi Stadium",
+   "color": "#1B2133",
+   "color2": "#B49452",
+   "shortName": "GT",
+   "captainId": "p176",
+   "viceCaptainId": "p178",
+   "purseCr": 120.0
+  },
+  {
+   "id": "LSG",
+   "name": "Lucknow Super Giants",
+   "city": "Lucknow",
+   "venue": "Ekana Cricket Stadium",
+   "color": "#00A6D6",
+   "color2": "#F58220",
+   "shortName": "LSG",
+   "captainId": "p201",
+   "viceCaptainId": "p202",
+   "purseCr": 120.0
+  }
+ ]
+}

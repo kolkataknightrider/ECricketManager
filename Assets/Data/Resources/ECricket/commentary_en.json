@@ -1,0 +1,210 @@
+{
+ "matchStart": [
+  "Welcome to {venue}! {teamA} take on {teamB} in what promises to be a cracking contest.",
+  "A packed house here at {venue} as {teamA} and {teamB} get ready for battle.",
+  "Two heavyweight teams collide tonight \u2014 {teamA} versus {teamB}, live from {venue}!"
+ ],
+ "tossWinBat": [
+  "{captain} wins the toss and {team} will bat first.",
+  "{captain} calls it right \u2014 {team} have opted to bat first at {venue}."
+ ],
+ "tossWinBowl": [
+  "{captain} wins the toss and {team} will bowl first.",
+  "{captain} has no hesitation \u2014 {team} will bowl first here at {venue}."
+ ],
+ "firstBall": [
+  "And we are underway at {venue}!",
+  "First ball of the match \u2014 big moment for both sides."
+ ],
+ "dot": [
+  "Beaten! Excellent delivery from {bowler}.",
+  "Dot ball \u2014 {bowler} keeping it tight.",
+  "Good ball, no run.",
+  "Well fielded, no run there.",
+  "{batter} can't get it away \u2014 pressure building."
+ ],
+ "single": [
+  "Just a single to {batter}.",
+  "Worked away for one.",
+  "Nudged into the gap, easy single.",
+  "Quick single taken."
+ ],
+ "two": [
+  "Comfortable two for {batter}.",
+  "Good running \u2014 two more to the total.",
+  "Placed into the gap, they come back for the second."
+ ],
+ "three": [
+  "Superb running \u2014 three runs!",
+  "Three to {batter}, great fitness shown there.",
+  "Into the deep, they scamper back for three."
+ ],
+ "four": [
+  "FOUR! Beautifully struck by {batter}!",
+  "Cracked away \u2014 four runs to {batter}!",
+  "Timed to perfection, that's four!",
+  "FOUR! The fielder had no chance.",
+  "Shot! {batter} finds the gap and the boundary races away."
+ ],
+ "six": [
+  "SIX! That's massive from {batter}!",
+  "Out of the ground! {batter} launches it for six!",
+  "MAXIMUM! The crowd is on its feet!",
+  "SIX! Clean as you like from {batter}!",
+  "Into the second tier \u2014 {batter} sends it sailing for six!"
+ ],
+ "fifty": [
+  "FIFTY for {batter}! A superb half-century off {balls} balls.",
+  "{batter} raises the bat \u2014 fifty runs to the name!"
+ ],
+ "hundred": [
+  "HUNDRED for {batter}! An outstanding century!",
+  "What an innings! {batter} brings up his hundred!"
+ ],
+ "wicketBowled": [
+  "BOWLED HIM! {bowler} knocks over {batter} and the stumps are shattered!",
+  "Timber! {batter}'s stumps are in a heap \u2014 {bowler} strikes!",
+  "CLEAN BOWLED! What a delivery from {bowler}!"
+ ],
+ "wicketCaught": [
+  "CAUGHT! {fielder} takes it and {batter} has to go!",
+  "Straight down the throat of {fielder} \u2014 {batter} departs!",
+  "Superb catch by {fielder}! {bowler} gets his man!"
+ ],
+ "wicketCaughtBehind": [
+  "EDGED AND TAKEN! The keeper snaffles it \u2014 {batter} is gone!",
+  "Feathered behind and the keeper makes no mistake!"
+ ],
+ "wicketLBW": [
+  "HUGE APPEAL... AND UP GOES THE FINGER! {batter} is trapped LBW!",
+  "Right in front of the stumps \u2014 {batter} has to walk!"
+ ],
+ "wicketRunOut": [
+  "RUN OUT! Brilliant work by {fielder} \u2014 direct hit!",
+  "Terrible mix-up and {batter} is run out by {fielder}!"
+ ],
+ "wicketStumped": [
+  "STUMPED! Lightning fast work by the keeper \u2014 {batter} is stranded!",
+  "Beaten in the flight and stumped \u2014 clever bowling from {bowler}!"
+ ],
+ "wicketBowledYorker": [
+  "YORKER! {bowler} nails the toe-crusher and {batter} is bowled!",
+  "A searing yorker \u2014 the stumps are everywhere!"
+ ],
+ "hatTrickBall": [
+  "Hat-trick ball! The whole ground is on its feet!",
+  "This is the hat-trick delivery \u2014 can {bowler} create history?"
+ ],
+ "maidenOver": [
+  "A maiden over from {bowler} \u2014 outstanding control.",
+  "Six dot balls \u2014 {bowler} has applied the squeeze."
+ ],
+ "spellBreak": [
+  "{bowler} has finished his spell \u2014 excellent figures.",
+  "Change of bowling at the end."
+ ],
+ "bouncer": [
+  "A short ball \u2014 {batter} sways out of the way.",
+  "Bouncer! The crowd reacts as {batter} takes evasive action."
+ ],
+ "yorker": [
+  "Dug out at the death \u2014 superb yorker from {bowler}.",
+  "Full and fast at the base of the stumps!"
+ ],
+ "noBall": [
+  "NO BALL! Overstepped \u2014 free hit coming up!",
+  "That's a no ball \u2014 an extra run and a free hit!"
+ ],
+ "wide": [
+  "Called wide \u2014 {bowler} will want that back.",
+  "Sprayed down the leg side, that's a wide."
+ ],
+ "droppedCatch": [
+  "DROPPED! {fielder} puts it down and {batter} survives!",
+  "Put down! That was a serious chance!"
+ ],
+ "droppedCatchBig": [
+  "UNBELIEVABLE \u2014 DROPPED! A match-winning chance goes begging!"
+ ],
+ "missField": [
+  "Misfield in the deep \u2014 they steal an extra run.",
+  "Fumbled at the boundary \u2014 extra runs conceded."
+ ],
+ "lastOver": [
+  "The final over \u2014 {runs} needed! The stadium is bouncing!",
+  "Last over drama here at {venue}!"
+ ],
+ "needs10": [
+  "{team} need {runs} off {balls} balls \u2014 this is going down to the wire!",
+  "{runs} required off {balls} \u2014 tension everywhere!"
+ ],
+ "closeFinish": [
+  "What a finish we are heading towards!",
+  "Every ball matters now \u2014 what a contest!"
+ ],
+ "wonBatted1st": [
+  "{winner} win by {margin}! What a performance with bat and ball!",
+  "It's all over \u2014 {winner} triumph by {margin}!"
+ ],
+ "wonChasing": [
+  "{winner} chase it down and win by {margin}! Scenes of celebration!",
+  "{winner} get over the line \u2014 victory by {margin}!"
+ ],
+ "inningsBreak": [
+  "That's the end of the innings \u2014 {team} finish on {score}.",
+  "Innings break! {team} post {score} at {venue}."
+ ],
+ "powerplay": [
+  "That brings the powerplay to an end.",
+  "The field spreads after the powerplay overs."
+ ],
+ "deathOvers": [
+  "Into the death overs now \u2014 big hitting time!",
+  "The final five overs promise fireworks."
+ ],
+ "auctionIntro": [
+  "Welcome to the {year} auction! The next name on the block...",
+  "The auctioneer takes the stage \u2014 let the bidding begin!"
+ ],
+ "auctionLot": [
+  "Up next: {player} \u2014 base price {base}!",
+  "The spotlight turns to {player}, base price {base}!"
+ ],
+ "bidRaise": [
+  "{team} bid {amount}!",
+  "{team} raise it to {amount}!",
+  "We have {team} in the race at {amount}!"
+ ],
+ "goingOnce": [
+  "Going once...",
+  "Any more bids? Going once!"
+ ],
+ "goingTwice": [
+  "Going twice...",
+  "Last chance \u2014 going twice!"
+ ],
+ "sold": [
+  "SOLD! To {team} for {amount}!",
+  "SOLD to {team} \u2014 {amount}! The room erupts!"
+ ],
+ "unsold": [
+  "UNSOLD. {player} goes unsold at {base}.",
+  "No takers \u2014 {player} is unsold."
+ ],
+ "recordBid": [
+  "A RECORD bid! {amount} for {player}!",
+  "The highest price of the auction \u2014 {amount}!"
+ ],
+ "potm": [
+  "{player} is the Player of the Match \u2014 thoroughly deserved.",
+  "The Player of the Match award goes to {player}."
+ ],
+ "seasonEnd": [
+  "And that's the season! {winner} are the CHAMPIONS!",
+  "Trophy time! {winner} lift the coveted title at {venue}!"
+ ],
+ "celebration": [
+  "What a moment! The players are celebrating wildly!",
+  "Pure joy on the field as the team goes berserk!"
+ ]
+}

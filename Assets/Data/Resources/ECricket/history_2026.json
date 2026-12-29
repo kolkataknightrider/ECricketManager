@@ -1,0 +1,141 @@
+{
+ "season": 2026,
+ "champion": "RCB",
+ "runnerUp": "GT",
+ "final": {
+  "date": "31 May 2026",
+  "venue": "Narendra Modi Stadium, Ahmedabad",
+  "result": "GT 155/8; RCB 161/5 (18 ov) \u2014 RCB won by 5 wickets",
+  "potm": "Virat Kohli (75* off 42)"
+ },
+ "orangeCap": {
+  "player": "Vaibhav Suryavanshi",
+  "team": "RR",
+  "value": "776 runs"
+ },
+ "purpleCap": {
+  "player": "Kagiso Rabada",
+  "team": "GT",
+  "value": "29 wickets (econ 9.68)"
+ },
+ "highestScore": {
+  "player": "KL Rahul",
+  "team": "DC",
+  "value": "152"
+ },
+ "playoffs": [
+  {
+   "round": "Qualifier 1",
+   "result": "RCB 254/5 beat GT 162 by 92 runs",
+   "venue": "Dharamshala"
+  },
+  {
+   "round": "Eliminator",
+   "result": "RR 243/8 beat SRH 196 by 47 runs",
+   "venue": "New Chandigarh"
+  },
+  {
+   "round": "Qualifier 2",
+   "result": "GT 219/3 beat RR 214/6 by 7 wickets",
+   "venue": "New Chandigarh"
+  },
+  {
+   "round": "Final",
+   "result": "RCB 161/5 beat GT 155/8 by 5 wickets",
+   "venue": "Ahmedabad"
+  }
+ ],
+ "pointsTable": [
+  {
+   "team": "RCB",
+   "m": 14,
+   "w": 9,
+   "l": 5,
+   "nr": 0,
+   "pts": 18,
+   "nrr": "+0.783"
+  },
+  {
+   "team": "GT",
+   "m": 14,
+   "w": 9,
+   "l": 5,
+   "nr": 0,
+   "pts": 18,
+   "nrr": "+0.695"
+  },
+  {
+   "team": "SRH",
+   "m": 14,
+   "w": 9,
+   "l": 5,
+   "nr": 0,
+   "pts": 18,
+   "nrr": "+0.524"
+  },
+  {
+   "team": "RR",
+   "m": 14,
+   "w": 8,
+   "l": 6,
+   "nr": 0,
+   "pts": 16,
+   "nrr": "+0.189"
+  },
+  {
+   "team": "PBKS",
+   "m": 14,
+   "w": 7,
+   "l": 6,
+   "nr": 1,
+   "pts": 15,
+   "nrr": "+0.309"
+  },
+  {
+   "team": "DC",
+   "m": 14,
+   "w": 7,
+   "l": 7,
+   "nr": 0,
+   "pts": 14,
+   "nrr": "-0.651"
+  },
+  {
+   "team": "KKR",
+   "m": 14,
+   "w": 6,
+   "l": 7,
+   "nr": 1,
+   "pts": 13,
+   "nrr": "-0.147"
+  },
+  {
+   "team": "CSK",
+   "m": 14,
+   "w": 6,
+   "l": 8,
+   "nr": 0,
+   "pts": 12,
+   "nrr": "-0.345"
+  },
+  {
+   "team": "MI",
+   "m": 14,
+   "w": 4,
+   "l": 10,
+   "nr": 0,
+   "pts": 8,
+   "nrr": "-0.584"
+  },
+  {
+   "team": "LSG",
+   "m": 14,
+   "w": 4,
+   "l": 10,
+   "nr": 0,
+   "pts": 8,
+   "nrr": "-0.740"
+  }
+ ],
+ "notes": "RCB defended their title (2nd IPL title). Sources: public 2026 match reports compiled Dec 2026 (see docs/DATA_SOURCES.md)."
+}
