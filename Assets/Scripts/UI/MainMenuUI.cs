@@ -59,7 +59,7 @@ namespace ECricket {
 
             // ---- left column: dark glass panel so buttons stay readable over the stadium
             var col = UIFactory.PanelBox(_canvas.transform, "col", new Vector2(0.015f, 0.06f), new Vector2(0.315f, 0.975f), Vector2.zero, Vector2.zero,
-                new Color(0.02f, 0.04f, 0.09f, 0.82f));
+                new Color(0.02f, 0.04f, 0.09f, 0.95f));
             var colEdge = UIFactory.PanelBox(col.transform, "edge", new Vector2(0.985f, 0), Vector2.one, Vector2.zero, new Vector2(4, 0), UIFactory.Accent);
 
             // ---- logo block

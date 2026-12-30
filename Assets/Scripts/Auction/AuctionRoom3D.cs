@@ -109,12 +109,13 @@ namespace ECricket {
                 wall.transform.SetParent(root.transform, false);
                 wall.transform.localScale = new Vector3(9f, 6f, 0.3f);
                 wall.transform.position = new Vector3(s * 17f, 5.5f, -17.2f);
+                wall.transform.rotation = Quaternion.Euler(0f, s * 28f, 0f);   // angle toward the room centre
                 SetColor(wall, new Color(0.04f, 0.05f, 0.10f));
                 var t1 = TextOn(wall.transform, "side" + s, s < 0 ? "IPL AUCTION" : "RECORD BID", 60, new Color(1f, 0.62f, 0.2f));
-                t1.transform.localPosition = new Vector3(0, 1.9f, -0.2f);
+                t1.transform.localPosition = new Vector3(0, 1.9f, 0.25f);
                 t1.transform.localScale = Vector3.one * 0.065f;
                 var t2 = TextOn(wall.transform, "side2" + s, s < 0 ? "SEASON 2026" : "—", 46, Color.white);
-                t2.transform.localPosition = new Vector3(0, -0.8f, -0.2f);
+                t2.transform.localPosition = new Vector3(0, -0.8f, 0.25f);
                 t2.transform.localScale = Vector3.one * 0.05f;
                 if (s > 0) room._sideRecord = t2;
             }
@@ -306,14 +307,14 @@ namespace ECricket {
             if (_t < 6f) {
                 // cinematic intro sweep: low side shot glides to the TV position
                 float p = Mathf.Clamp01(_t / 6f);
-                want = Vector3.Lerp(new Vector3(19f, 2.6f, 9f), new Vector3(0f, 6.8f, 14.5f), p * p);
+                want = Vector3.Lerp(new Vector3(17f, 2.4f, 8f), new Vector3(0f, 5.4f, 12.6f), p * p);
             } else {
-                float a = Mathf.Sin((_t - 6f) * 0.16f) * 1.6f;
-                float b = Mathf.Sin((_t - 6f) * 0.11f) * 0.5f;
-                want = new Vector3(a, 6.8f + b, 14.5f - (_punch > 0f ? 2.2f * Mathf.Clamp01(_punch / 1.6f) : 0f));
+                float a = Mathf.Sin((_t - 6f) * 0.16f) * 1.5f;
+                float b = Mathf.Sin((_t - 6f) * 0.11f) * 0.45f;
+                want = new Vector3(a, 5.4f + b, 12.6f - (_punch > 0f ? 2.0f * Mathf.Clamp01(_punch / 1.6f) : 0f));
             }
             cam.position = Vector3.Lerp(cam.position, want, Time.deltaTime * 1.6f);
-            cam.rotation = Quaternion.Slerp(cam.rotation, Quaternion.LookRotation(new Vector3(0, 3.2f, -8f) - cam.position), Time.deltaTime * 1.8f);
+            cam.rotation = Quaternion.Slerp(cam.rotation, Quaternion.LookRotation(new Vector3(0, 3.0f, -7f) - cam.position), Time.deltaTime * 1.8f);
         }
     }
 }

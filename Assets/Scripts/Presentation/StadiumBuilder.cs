@@ -24,7 +24,7 @@ namespace ECricket {
             var ground = GameObject.CreatePrimitive(PrimitiveType.Cylinder);
             ground.name = "Outfield";
             ground.transform.SetParent(root.transform, false);
-            ground.transform.localScale = new Vector3(70, 0.05f, 70);
+            ground.transform.localScale = new Vector3(130, 0.05f, 130);
             ground.transform.position = new Vector3(0, -0.03f, 0);
             SetTextured(ground, GrassTexture(), Color.white);
 
@@ -93,27 +93,45 @@ namespace ECricket {
                 SetColor(frame, new Color(0.16f, 0.18f, 0.24f));
             }
 
-            // ---- two-tier stands + roof edge
-            int steps = performanceMode ? 6 : 10;
-            for (int step = 0; step < steps; step++) {
-                float radius = 64f + step * 2.4f;
-                float height = 1.5f + step * 1.35f;
-                var stand = GameObject.CreatePrimitive(PrimitiveType.Cylinder);
-                stand.name = "Stand" + step;
-                stand.transform.SetParent(root.transform, false);
-                stand.transform.localScale = new Vector3(radius * 2f, height * 0.5f, radius * 2f);
-                stand.transform.position = new Vector3(0, height * 0.5f - 1.2f, 0);
-                bool dark = (step / 2) % 2 == 0;
-                SetColor(stand, dark ? new Color(0.20f, 0.22f, 0.29f) : new Color(0.24f, 0.26f, 0.34f));
+            // ---- stands: SEGMENTED RING TIERS. A solid scaled cylinder is a FULL disk
+            //      (radius = half its width) whose top cap hides the entire field from any
+            //      elevated camera — the v1.0 "grey plane over the ground" bug. Tiers are
+            //      built from arc boxes arranged in a ring so the bowl stays hollow.
+            int tiers = performanceMode ? 6 : 9;
+            int segs = performanceMode ? 24 : 36;
+            float tierDepth = 2.6f, tierRise = 1.5f, firstR = 64f;
+            for (int tier = 0; tier < tiers; tier++) {
+                float r0 = firstR + tier * tierDepth;
+                float baseY = -0.5f + tier * tierRise;
+                bool dark = (tier % 2) == 0;
+                for (int sIdx = 0; sIdx < segs; sIdx++) {
+                    float a = (sIdx + 0.5f) / segs * Mathf.PI * 2f;
+                    float midR = r0 + tierDepth * 0.5f;
+                    float chord = 2f * midR * Mathf.Tan(Mathf.PI / segs) * 1.06f;
+                    var seg = GameObject.CreatePrimitive(PrimitiveType.Cube);
+                    seg.name = "StandT" + tier;
+                    seg.transform.SetParent(root.transform, false);
+                    seg.transform.localScale = new Vector3(chord, tierRise, tierDepth);
+                    seg.transform.position = new Vector3(Mathf.Sin(a) * midR, baseY + tierRise * 0.5f, Mathf.Cos(a) * midR);
+                    seg.transform.rotation = Quaternion.Euler(0f, a * Mathf.Rad2Deg + 180f, 0f);
+                    SetColor(seg, dark ? new Color(0.20f, 0.22f, 0.29f) : new Color(0.25f, 0.27f, 0.35f));
+                }
             }
-            // roof ring above the top tier
-            var roof = GameObject.CreatePrimitive(PrimitiveType.Cylinder);
-            roof.name = "Roof";
-            roof.transform.SetParent(root.transform, false);
-            float topR = 64f + steps * 2.4f;
-            roof.transform.localScale = new Vector3((topR + 3f) * 2f, 0.35f, (topR + 3f) * 2f);
-            roof.transform.position = new Vector3(0, 1.5f + steps * 1.35f + 2.2f, 0);
-            SetColor(roof, new Color(0.10f, 0.12f, 0.17f));
+            // roof: ring of slabs floating over the top tier, sloping toward the field
+            float topR = firstR + tiers * tierDepth;
+            float roofY = -0.5f + tiers * tierRise + 3.2f;
+            for (int sIdx = 0; sIdx < segs; sIdx++) {
+                float a = (sIdx + 0.5f) / segs * Mathf.PI * 2f;
+                float midR = topR + 1.2f;
+                float chord = 2f * midR * Mathf.Tan(Mathf.PI / segs) * 1.08f;
+                var slab = GameObject.CreatePrimitive(PrimitiveType.Cube);
+                slab.name = "RoofSeg";
+                slab.transform.SetParent(root.transform, false);
+                slab.transform.localScale = new Vector3(chord, 0.3f, tierDepth + 3.2f);
+                slab.transform.position = new Vector3(Mathf.Sin(a) * midR, roofY, Mathf.Cos(a) * midR);
+                slab.transform.rotation = Quaternion.Euler(10f, a * Mathf.Rad2Deg + 180f, 0f);
+                SetColor(slab, new Color(0.10f, 0.12f, 0.17f));
+            }
 
             // ---- 6 floodlight towers with glow panels
             for (int i = 0; i < 6; i++) {

@@ -83,7 +83,7 @@ namespace ECricket {
 
         private void BuildUI() {
             _canvas = UIFactory.RootCanvas("AuctionCanvas");
-            var panel = UIFactory.PanelBox(_canvas.transform, "p", new Vector2(0.02f, 0.1f), new Vector2(0.42f, 0.96f), Vector2.zero, Vector2.zero, new Color(0.03f, 0.04f, 0.08f, 0.8f));
+            var panel = UIFactory.PanelBox(_canvas.transform, "p", new Vector2(0.02f, 0.1f), new Vector2(0.42f, 0.96f), Vector2.zero, Vector2.zero, new Color(0.03f, 0.04f, 0.08f, 0.97f));
             var head = UIFactory.Label(panel, "h", Localizer.I.T("auction_house"), 34, TextAnchor.MiddleCenter, UIFactory.Accent);
             UIFactory.Place(head, new Vector2(0, 0.92f), Vector2.one, Vector2.zero, Vector2.zero);
             _lotName = UIFactory.Label(panel, "ln", "—", 36, TextAnchor.MiddleLeft);
