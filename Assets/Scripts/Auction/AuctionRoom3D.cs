@@ -125,11 +125,14 @@ namespace ECricket {
                 wall.transform.position = new Vector3(s * 17f, 5.5f, -17.2f);
                 wall.transform.rotation = Quaternion.Euler(0f, -s * 28f, 0f);   // front face toward the room centre (mirrored text otherwise)
                 SetColor(wall, new Color(0.04f, 0.05f, 0.10f));
-                var t1 = TextOn(wall.transform, "side" + s, s < 0 ? "IPL AUCTION" : "RECORD BID", 60, new Color(1f, 0.62f, 0.2f));
-                t1.transform.localPosition = new Vector3(0, 1.9f, 0.25f);
+                // Texts float just in front of each wall with the SAME orientation as the
+                // main LED texts (parented to the room root, unrotated) — that orientation
+                // is proven readable; inheriting the wall tilt mirrored them.
+                var t1 = TextOn(root.transform, "side" + s, s < 0 ? "IPL AUCTION" : "RECORD BID", 60, new Color(1f, 0.62f, 0.2f));
+                t1.transform.position = new Vector3(s * 15.6f, 7.4f, -16.6f);
                 t1.transform.localScale = Vector3.one * 0.065f;
-                var t2 = TextOn(wall.transform, "side2" + s, s < 0 ? "SEASON 2026" : "—", 46, Color.white);
-                t2.transform.localPosition = new Vector3(0, -0.8f, 0.25f);
+                var t2 = TextOn(root.transform, "side2" + s, s < 0 ? "SEASON 2026" : "—", 46, Color.white);
+                t2.transform.position = new Vector3(s * 15.6f, 4.7f, -16.6f);
                 t2.transform.localScale = Vector3.one * 0.05f;
                 if (s > 0) room._sideRecord = t2;
             }
