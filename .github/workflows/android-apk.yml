@@ -202,9 +202,9 @@ jobs:
             if "$ADB" logcat -d | grep -q "AUTODEMO_FAIL"; then break; fi
           done
           mkdir -p shots/game
-          for f in ecrm_01_menu ecrm_02_auction_room ecrm_03_bidding ecrm_04_season_table ecrm_05_match_play ecrm_06_match_boundary ecrm_07_settings; do
-            "$ADB" exec-out run-as com.ecricket.manager cat "/storage/emulated/0/Android/data/com.ecricket.manager/files/$f.png" > "shots/game/$f.png" 2>/dev/null || true
-          done
+          "$ADB" root || true
+          sleep 3
+          "$ADB" pull "/sdcard/Android/data/com.ecricket.manager/files/." shots/game/ || true
           ls -la shots/game/ || true
           "$ADB" exec-out screencap -p > shots/final.png || true
           "$ADB" pull /sdcard/demo.mp4 demo.mp4 || true

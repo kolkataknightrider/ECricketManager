@@ -63,6 +63,17 @@ namespace ECricket {
             Fail("scene '" + name + "' never loaded (stuck at " + SceneManager.GetActiveScene().name + ")");
         }
 
+        private IEnumerator WaitSceneEither(string a, string b, float timeout) {
+            float t = 0f;
+            while (t < timeout) {
+                var cur = SceneManager.GetActiveScene().name;
+                if (cur == a || cur == b) yield break;
+                t += 0.5f;
+                yield return new WaitForSeconds(0.5f);
+            }
+            Fail("neither scene '" + a + "' nor '" + b + "' loaded (stuck at " + SceneManager.GetActiveScene().name + ")");
+        }
+
         private void Stage(string name) {
             Debug.Log("[AutoDemo] STAGE " + name + " OK (scene=" + SceneManager.GetActiveScene().name + ")");
         }
@@ -168,8 +179,18 @@ namespace ECricket {
             yield return new WaitForSeconds(3f);
             yield return ClickWhenVisible("exit", 90f);
             if (_dead) yield break;
-            yield return WaitScene("MainMenu", 90f);
+            // The auction loop's tail (Finish -> autosave -> GoScene("Season")) races any
+            // navigation we attempt — DO NOT click anything while it settles (v4 bug).
+            yield return new WaitForSeconds(8f);
+            yield return WaitSceneEither("Season", "MainMenu", 120f);
             if (_dead) yield break;
+            // If we landed on MainMenu (auction skipped early), go to season via its button.
+            if (SceneManager.GetActiveScene().name == "MainMenu") {
+                yield return ClickWhenVisible("season", 30f);
+                if (_dead) yield break;
+                yield return WaitScene("Season", 120f);
+                if (_dead) yield break;
+            }
             yield return new WaitForSeconds(1.5f);
             Stage("auction_exit");
 
