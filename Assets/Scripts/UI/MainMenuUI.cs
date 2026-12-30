@@ -27,7 +27,11 @@ namespace ECricket {
         private void Start() {
             try { Build(); }
             catch (Exception e) { Debug.LogError("[Boot] Menu build failed: " + e); }
-            if (AutoDemo.Requested()) gameObject.AddComponent<AutoDemo>();   // CI emulator playthrough
+            if (AutoDemo.Requested()) {
+                var runner = new GameObject("AutoDemoRunner");   // persistent — must survive scene changes
+                DontDestroyOnLoad(runner);
+                runner.AddComponent<AutoDemo>();
+            }   // CI emulator playthrough
             // flows: auction-first (new season), playoff start, etc.
             var gm = GameManager.I;
             if (gm != null && gm.Season != null) {

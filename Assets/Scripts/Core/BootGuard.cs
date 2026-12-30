@@ -11,7 +11,10 @@ namespace ECricket {
         private int _count;
 
         private void Awake() {
-            if (I != null) { Destroy(gameObject); return; }
+            // CRITICAL: this component sits on its OWN GameObject (see SceneFactory).
+            // A duplicate instance destroys ONLY itself — never a shared boot object
+            // carrying the scene's UI bootstrap (that bug wiped every scene after MainMenu).
+            if (I != null && I != this) { Destroy(gameObject); return; }
             I = this;
             DontDestroyOnLoad(gameObject);
             var go = new GameObject("BootGuardCanvas", typeof(Canvas), typeof(CanvasScaler), typeof(GraphicRaycaster));

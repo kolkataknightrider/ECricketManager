@@ -28,7 +28,10 @@ namespace ECricket {
 
         private bool _dead;
 
-        private void Start() { StartCoroutine(Run()); }
+        private void Start() {
+            DontDestroyOnLoad(gameObject);
+            StartCoroutine(Run());
+        }
 
         private Button Btn(string name) {
             var go = GameObject.Find(name);
@@ -72,6 +75,7 @@ namespace ECricket {
             string tmp = "ecrm_tmp.png";
             ScreenCapture.CaptureScreenshot(tmp);
             yield return null; yield return null;   // capture completes end of frame (outside try: yield not allowed in try+catch)
+            yield return new WaitForSeconds(0.6f);  // file flush race on first capture
             try {
                 string src = Application.persistentDataPath + "/" + tmp;
                 string dir = "/sdcard/Android/data/" + Application.identifier + "/files";

@@ -21,7 +21,9 @@ namespace ECricket.EditorTools {
 
         public static void DoBuild(string path) { DoBuild(path, AndroidArchitecture.ARMv7 | AndroidArchitecture.ARM64); }
 
-        public static void DoBuild(string path, AndroidArchitecture arch) {
+        public static void DoBuild(string path, AndroidArchitecture arch) { DoBuild(path, arch, false); }
+
+        public static void DoBuild(string path, AndroidArchitecture arch, bool development) {
             try {
                 PlayerSettings.SetScriptingBackend(BuildTargetGroup.Android, ScriptingImplementation.IL2CPP);
                 PlayerSettings.Android.targetArchitectures = arch;
@@ -38,7 +40,7 @@ namespace ECricket.EditorTools {
                 scenes = System.Array.ConvertAll(scenes, s => s.path),
                 locationPathName = path,
                 target = BuildTarget.Android,
-                options = BuildOptions.None
+                options = development ? BuildOptions.Development : BuildOptions.None
             };
             var report = BuildPipeline.BuildPlayer(options);
             if (report.summary.result == UnityEditor.Build.Reporting.BuildResult.Succeeded) {

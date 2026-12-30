@@ -54,8 +54,8 @@ namespace ECricket.EditorTools {
 
             if (Application.isBatchMode) {
                 string x86Path = "build/Android/ECricketManager-x86.apk";
-                Debug.Log("[CiPipeline] Building emulator APK (X86_64) -> " + x86Path);
-                BuildAndroid.DoBuild(x86Path, AndroidArchitecture.X86_64);
+                Debug.Log("[CiPipeline] Building emulator APK (X86_64, development) -> " + x86Path);
+                BuildAndroid.DoBuild(x86Path, AndroidArchitecture.X86_64, true);
                 if (!System.IO.File.Exists(x86Path)) {
                     Debug.LogError("[CiPipeline] ===== BUILD FAILED: emulator APK not found =====");
                     EditorApplication.Exit(1);
