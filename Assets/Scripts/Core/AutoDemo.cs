@@ -65,7 +65,7 @@ namespace ECricket {
 
         private IEnumerator Run() {
             Debug.Log("[AutoDemo] ===== AUTO-DEMO START =====");
-            try {
+            {
                 // 1. main menu
                 yield return ClickWhenVisible("new", 60f);
                 yield return new WaitForSeconds(1.2f);
@@ -127,8 +127,6 @@ namespace ECricket {
                 Stage("settings");
 
                 Debug.Log("[AutoDemo] AUTODEMO_COMPLETE — all stages passed");
-            } catch (Exception e) {
-                Fail("exception: " + e);
             }
         }
     }
