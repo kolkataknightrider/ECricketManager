@@ -123,7 +123,7 @@ namespace ECricket {
                 wall.transform.SetParent(root.transform, false);
                 wall.transform.localScale = new Vector3(9f, 6f, 0.3f);
                 wall.transform.position = new Vector3(s * 17f, 5.5f, -17.2f);
-                wall.transform.rotation = Quaternion.Euler(0f, s * 28f, 0f);   // angle toward the room centre
+                wall.transform.rotation = Quaternion.Euler(0f, -s * 28f, 0f);   // front face toward the room centre (mirrored text otherwise)
                 SetColor(wall, new Color(0.04f, 0.05f, 0.10f));
                 var t1 = TextOn(wall.transform, "side" + s, s < 0 ? "IPL AUCTION" : "RECORD BID", 60, new Color(1f, 0.62f, 0.2f));
                 t1.transform.localPosition = new Vector3(0, 1.9f, 0.25f);
