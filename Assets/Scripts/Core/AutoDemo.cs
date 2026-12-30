@@ -110,6 +110,19 @@ namespace ECricket {
         }
 
         /// Clicks whichever of the two buttons appears first (game has two valid flows).
+        private IEnumerator TryClickEither(string a, string b, float timeout) {
+            float t = 0f;
+            while (t < timeout) {
+                var ba = Btn(a);
+                if (ba != null) { Debug.Log("[AutoDemo] click '" + a + "' (optional)"); ba.onClick.Invoke(); yield break; }
+                var bb = Btn(b);
+                if (bb != null) { Debug.Log("[AutoDemo] click '" + b + "' (optional)"); bb.onClick.Invoke(); yield break; }
+                t += 0.5f;
+                yield return new WaitForSeconds(0.5f);
+            }
+            Debug.Log("[AutoDemo] no '" + a + "'/'" + b + "' panel — skipping (optional)");
+        }
+
         private IEnumerator ClickEither(string a, string b, float timeout) {
             float t = 0f; int dumped = 0;
             while (t < timeout) {
@@ -219,6 +232,13 @@ namespace ECricket {
             yield return ClickWhenVisible("play", 60f);
             if (_dead) yield break;
             yield return WaitScene("Match", 180f);
+            if (_dead) yield break;
+            // Toss: the match blocks on the coin-call panel until it is answered.
+            yield return new WaitForSeconds(3f);
+            yield return ClickEither("heads", "tails", 90f);
+            if (_dead) yield break;
+            // If the user won the toss a bat/bowl decision panel appears — optional.
+            yield return TryClickEither("bat", "bowl", 45f);
             if (_dead) yield break;
             yield return new WaitForSeconds(25f);
             Stage("match_3d");

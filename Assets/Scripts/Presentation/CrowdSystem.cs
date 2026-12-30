@@ -29,6 +29,7 @@ namespace ECricket {
             _quad.RecalculateNormals();
             var shader = ECricket.SafeShader.Get("ECricket/CrowdInstanced", "Universal Render Pipeline/Unlit", "UI/Default");
             _mat = new Material(shader);
+            _mat.enableInstancing = true;   // RenderMeshInstanced requires this or Update() throws every frame
             var rng = new Rng(2026);
             const int batch = 500;
             for (int i = 0; i < _count; i += batch) {
