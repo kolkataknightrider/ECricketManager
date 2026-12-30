@@ -28,6 +28,7 @@ namespace ECricket.EditorTools {
                 dl.type = LightType.Directional; dl.intensity = 1f; dl.shadows = LightShadows.Soft;
                 lightGo.transform.rotation = Quaternion.Euler(55f, 35f, 0);
                 var boot = new GameObject("SceneBoot");
+                boot.AddComponent<ECricket.BootGuard>();
                 switch (name) {
                     case "MainMenu": boot.AddComponent<ECricket.MainMenuUI>(); break;
                     case "Auction": boot.AddComponent<ECricket.AuctionUI>(); break;

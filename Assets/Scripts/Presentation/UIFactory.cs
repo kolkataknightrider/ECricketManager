@@ -24,6 +24,7 @@ namespace ECricket {
             scaler.uiScaleMode = CanvasScaler.ScaleMode.ScaleWithScreenSize;
             scaler.referenceResolution = new Vector2(1920, 1080);
             scaler.matchWidthOrHeight = 0.5f;
+            go.AddComponent<SafeAreaFitter>();
             if (Object.FindFirstObjectByType<UnityEngine.EventSystems.EventSystem>() == null) {
                 var es = new GameObject("EventSystem", typeof(UnityEngine.EventSystems.EventSystem),
                     typeof(UnityEngine.EventSystems.StandaloneInputModule));

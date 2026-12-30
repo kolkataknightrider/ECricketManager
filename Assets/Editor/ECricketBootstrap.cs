@@ -70,6 +70,17 @@ namespace ECricket.EditorTools {
             // buildAppBundle: API removed in Unity 6; default false => APK, not AAB
             PlayerSettings.SetScriptingBackend(BuildTargetGroup.Android, ScriptingImplementation.IL2CPP);
             PlayerSettings.Android.targetArchitectures = AndroidArchitecture.ARMv7 | AndroidArchitecture.ARM64;
+            // Graphics APIs: OpenGLES3 FIRST. Vulkan-first black-screens on many devices (URP + driver combos,
+            // especially Android 14+). GLES3 works on every Android 11+ device.
+            PlayerSettings.SetUseDefaultGraphicsAPIs(BuildTarget.Android, false);
+            PlayerSettings.SetGraphicsAPIs(BuildTarget.Android, new GraphicsDeviceType[] {
+                GraphicsDeviceType.OpenGLES3, GraphicsDeviceType.Vulkan
+            });
+            PlayerSettings.Android.targetSdkVersion = (AndroidSdkVersions)35;   // Android 15 (numeric cast = enum-safe)
+            // IL2CPP Release + no embedded debug symbols (debug IL2CPP = ~10x larger, slower)
+            PlayerSettings.il2CppCompilerConfiguration = Il2CppCompilerConfiguration.Release;
+            PlayerSettings.Android.debugSymbolLevel = AndroidDebugSymbolLevel.None;
+            PlayerSettings.SetManagedStrippingLevel(BuildTargetGroup.Android, ManagedStrippingLevel.Minimal);
             PlayerSettings.runInBackground = false;
             var assets = AssetDatabase.LoadAllAssetsAtPath("ProjectSettings/ProjectSettings.asset");
             if (assets != null && assets.Length > 0) {
@@ -83,12 +94,12 @@ namespace ECricket.EditorTools {
         private static void CreateUrpAssets() {
             var urpType = Type.GetType("UnityEngine.Rendering.Universal.UniversalRenderPipelineAsset, Unity.RenderPipelines.Universal.Runtime");
             if (urpType == null) { Debug.LogWarning("[ECricket] URP not installed; skipping URP asset creation."); return; }
-            System.IO.Directory.CreateDirectory("Assets/Settings");
+            System.IO.Directory.CreateDirectory("Assets/Data/Resources/ECricket");
 
             // A URP asset is invalid without a default renderer (ScriptableRendererData).
             // Create one exactly the way URP's own Create menu does: CreateInstance + CreateAsset —
             // the [Reload] attributes then auto-populate the built-in blit/postprocess shaders.
-            const string rendererPath = "Assets/Settings/ECricket_Renderer.asset";
+            const string rendererPath = "Assets/Data/Resources/ECricket/ECricket_Renderer.asset";
             var rendererDataType = Type.GetType("UnityEngine.Rendering.Universal.UniversalRendererData, Unity.RenderPipelines.Universal.Runtime");
             UnityEngine.Object rendererData = null;
             if (rendererDataType != null) {
@@ -96,6 +107,8 @@ namespace ECricket.EditorTools {
                 if (rendererData == null) {
                     rendererData = (UnityEngine.Object)ScriptableObject.CreateInstance(rendererDataType);
                     AssetDatabase.CreateAsset(rendererData, rendererPath);
+                    AssetDatabase.SaveAssets();
+                    AssetDatabase.Refresh();   // let URP's [Reload] system populate built-in shader refs
                     Debug.Log("[ECricket] Default URP renderer data created at " + rendererPath);
                 }
             } else {
@@ -110,7 +123,7 @@ namespace ECricket.EditorTools {
             };
             RenderPipelineAsset first = null;
             foreach (var spec in specs) {
-                string path = "Assets/Settings/" + spec[0];
+                string path = "Assets/Data/Resources/ECricket/" + spec[0];
                 var asset = AssetDatabase.LoadAssetAtPath<RenderPipelineAsset>(path);
                 if (asset == null) {
                     asset = (RenderPipelineAsset)ScriptableObject.CreateInstance(urpType);
@@ -136,10 +149,14 @@ namespace ECricket.EditorTools {
             AssetDatabase.SaveAssets();
             // Assign at BUILD time so the player build runs URP from the first frame
             if (first != null) {
-                GraphicsSettings.renderPipelineAsset = AssetDatabase.LoadAssetAtPath<RenderPipelineAsset>("Assets/Settings/ECricketURP_High.asset");
-                QualitySettings.renderPipeline = GraphicsSettings.renderPipelineAsset;
+                var high = AssetDatabase.LoadAssetAtPath<RenderPipelineAsset>("Assets/Data/Resources/ECricket/ECricketURP_High.asset");
+                if (high == null) high = first;
+                try { GraphicsSettings.defaultRenderPipeline = high; }   // Unity 6 preferred API (persists to build)
+                catch (Exception e) { Debug.LogWarning("[ECricket] defaultRenderPipeline set failed: " + e.Message); }
+                GraphicsSettings.renderPipelineAsset = high;             // legacy path — belt & braces
+                QualitySettings.renderPipeline = high;
+                Debug.Log("[ECricket] URP default pipeline = " + high.name + " (Resources-based, renderer valid).");
             }
-            Debug.Log("[ECricket] URP quality assets created & assigned (GraphicsSettings + QualitySettings).");
         }
 
         /// URP shaders must ship in the build for runtime Shader.Find() to work (procedural materials).

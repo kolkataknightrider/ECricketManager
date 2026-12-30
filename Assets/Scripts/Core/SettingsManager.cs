@@ -57,32 +57,21 @@ namespace ECricket {
         }
 
 #if ECRM_URP
-        private UniversalRenderPipelineAsset _low, _med, _high, _ultra;
         private void ApplyURP() {
-            if (_low == null) {
-                _low = MakeAsset(0.62f, false, 0, 1);
-                _med = MakeAsset(0.8f, true, 0, 2);
-                _high = MakeAsset(1.0f, true, 1, 4);
-                _ultra = MakeAsset(1.15f, true, 2, 4);
+            // Pre-built URP assets (with valid renderer data) ship inside Resources.
+            // NEVER CreateInstance a URP asset at runtime — a renderer-less asset
+            // makes URP render nothing => BLACK SCREEN on device (the v1.0 bug).
+            string n = Data.performanceMode || Data.graphics == 0 ? "ECricketURP_Low"
+                     : Data.graphics == 1 ? "ECricketURP_Medium"
+                     : Data.graphics == 3 ? "ECricketURP_Ultra"
+                     : "ECricketURP_High";
+            var pick = Resources.Load<UniversalRenderPipelineAsset>("ECricket/" + n);
+            if (pick == null) {
+                Debug.LogWarning("[ECricket] URP asset 'ECricket/" + n + "' not in build — keeping current pipeline.");
+                return;
             }
-            UniversalRenderPipelineAsset pick;
-            switch (Data.graphics) {
-                case 0: pick = _low; break;
-                case 1: pick = _med; break;
-                case 3: pick = _ultra; break;
-                default: pick = _high; break;
-            }
-            if (Data.performanceMode) pick = _low;
-            GraphicsSettings.renderPipelineAsset = pick;
-            QualitySettings.renderPipeline = pick;
-        }
-        private UniversalRenderPipelineAsset MakeAsset(float scale, bool shadows, int shadowDist, int msaa) {
-            var a = ScriptableObject.CreateInstance<UniversalRenderPipelineAsset>();
-            a.renderScale = scale;
-            a.msaaSampleCount = msaa;
-            a.supportsHDR = !Data.performanceMode;
-            a.shadowDistance = shadows ? (shadowDist == 2 ? 220f : 120f) : 0f;  // 0 => shadows effectively off
-            return a;
+            GraphicsSettings.renderPipelineAsset = pick;   // runtime override (legacy path, still functional)
+            QualitySettings.renderPipeline = pick;         // active-quality override — either path renders
         }
 #endif
 

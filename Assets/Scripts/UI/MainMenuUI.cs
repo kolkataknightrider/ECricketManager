@@ -1,3 +1,4 @@
+using System;
 using UnityEngine;
 using UnityEngine.UI;
 
@@ -8,25 +9,29 @@ namespace ECricket {
         private Text _status;
 
         private void Awake() {
-            if (GameDatabase.I == null) { GameDatabase.I = new GameDatabase(); }
-            GameDatabase.I.Load();
-            if (SettingsManager.I == null) {
-                var go = new GameObject("Managers");
-                go.AddComponent<SettingsManager>();
-                go.AddComponent<AudioDirector>();
-            }
-            Localizer.I.Load();
-            if (GameManager.I == null) {
-                var g = new GameObject("GameManager");
-                g.AddComponent<GameManager>();
-            }
+            try { if (GameDatabase.I == null) GameDatabase.I = new GameDatabase(); GameDatabase.I.Load(); }
+            catch (Exception e) { Debug.LogError("[Boot] GameDatabase load failed: " + e.Message); }
+            try {
+                if (SettingsManager.I == null) {
+                    var go = new GameObject("Managers");
+                    go.AddComponent<SettingsManager>();
+                    go.AddComponent<AudioDirector>();
+                }
+            } catch (Exception e) { Debug.LogError("[Boot] Managers init failed: " + e.Message); }
+            try { Localizer.I.Load(); }
+            catch (Exception e) { Debug.LogError("[Boot] Localizer load failed: " + e.Message); }
+            try {
+                if (GameManager.I == null) { var g = new GameObject("GameManager"); g.AddComponent<GameManager>(); }
+            } catch (Exception e) { Debug.LogError("[Boot] GameManager init failed: " + e.Message); }
         }
         private void Start() {
-            Build();
+            try { Build(); }
+            catch (Exception e) { Debug.LogError("[Boot] Menu build failed: " + e); }
             // flows: auction-first (new season), playoff start, etc.
             var gm = GameManager.I;
-            if (gm.Season != null) {
-                SeasonEngine.BeginPlayoffsIfReady(gm.Season, GameDatabase.I);
+            if (gm != null && gm.Season != null) {
+                try { SeasonEngine.BeginPlayoffsIfReady(gm.Season, GameDatabase.I); }
+                catch (Exception e) { Debug.LogError("[Boot] Playoffs init failed: " + e.Message); }
                 if (gm.PendingAuctionFirst) {
                     gm.PendingAuctionFirst = false;
                     GameManager.GoScene("Auction");
