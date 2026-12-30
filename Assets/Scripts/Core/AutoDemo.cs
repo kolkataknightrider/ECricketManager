@@ -68,11 +68,11 @@ namespace ECricket {
         /// emulator surface-flinger path renders black). Writes to the app's
         /// external files dir, which adb can pull on an emulator.
         private IEnumerator CaptureShot(string name) {
+            // ScreenCapture treats the path as relative to persistentDataPath on Android.
+            string tmp = "ecrm_tmp.png";
+            ScreenCapture.CaptureScreenshot(tmp);
+            yield return null; yield return null;   // capture completes end of frame (outside try: yield not allowed in try+catch)
             try {
-                // ScreenCapture treats the path as relative to persistentDataPath on Android.
-                string tmp = "ecrm_tmp.png";
-                ScreenCapture.CaptureScreenshot(tmp);
-                yield return null; yield return null;   // capture completes end of frame
                 string src = Application.persistentDataPath + "/" + tmp;
                 string dir = "/sdcard/Android/data/" + Application.identifier + "/files";
                 System.IO.Directory.CreateDirectory(dir);
