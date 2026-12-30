@@ -1,0 +1,116 @@
+name: Playtest only (reuse APK, no rebuild)
+
+on:
+  workflow_dispatch:
+    inputs:
+      build_run_id:
+        description: 'Run ID of the successful ECricketManager-APK build'
+        required: true
+        default: '52684017485'
+
+jobs:
+  playtest:
+    name: Playtest on Android 11 emulator
+    runs-on: ubuntu-latest
+    timeout-minutes: 45
+    steps:
+      - name: Download APK from build run
+        uses: actions/download-artifact@v4
+        with:
+          name: ECricketManager-APK
+          path: apk
+          run-id: ${{ inputs.build_run_id }}
+          github-token: ${{ secrets.GITHUB_TOKEN }}
+
+      - name: Enable KVM acceleration
+        run: |
+          echo 'KERNEL=="kvm", GROUP="kvm", MODE="0666", OPTIONS+="static_node=kvm"' | sudo tee /etc/udev/rules.d/99-kvm4all.rules
+          sudo udevadm control --reload-rules
+          sudo udevadm trigger --name-match=kvm
+          ls -la /dev/kvm
+
+      - name: Boot Android 11 emulator (API 30, x86_64, software GPU)
+        run: |
+          SDKM="$ANDROID_HOME/cmdline-tools/latest/bin/sdkmanager"
+          AVDM="$ANDROID_HOME/cmdline-tools/latest/bin/avdmanager"
+          yes | "$SDKM" --licenses > /dev/null 2>&1 || true
+          "$SDKM" --install "system-images;android-30;google_apis;x86_64" "emulator" "platform-tools" > /dev/null
+          echo no | "$AVDM" create avd -n ecrm -k "system-images;android-30;google_apis;x86_64" -d pixel_4 --force
+          "$ANDROID_HOME/emulator/emulator" -avd ecrm -no-window -no-audio -gpu swiftshader_indirect -no-boot-anim -no-snapshot -memory 4096 -cores 4 > emulator.log 2>&1 &
+          ADB="$ANDROID_HOME/platform-tools/adb"
+          "$ADB" wait-for-device
+          for i in $(seq 1 60); do
+            b=$("$ADB" shell getprop sys.boot_completed 2>/dev/null | tr -d '\r' | tr -d ' ')
+            if [ "$b" = "1" ]; then echo "BOOT COMPLETE after ~$((i*5))s"; break; fi
+            sleep 5
+          done
+          b=$("$ADB" shell getprop sys.boot_completed 2>/dev/null | tr -d '\r' | tr -d ' ')
+          if [ "$b" != "1" ]; then
+            echo "##[error]Emulator failed to boot in 300s"; tail -30 emulator.log || true; exit 1
+          fi
+          "$ADB" shell getprop ro.build.version.release || true
+
+      - name: Install game, run full auto-playthrough, capture screenshots + video
+        run: |
+          ADB="$ANDROID_HOME/platform-tools/adb"
+          APK=$(ls apk/*.apk | head -1)
+          echo "APK: $APK"
+          "$ADB" install -r "$APK"
+          "$ADB" logcat -c
+          ( "$ADB" logcat -v time > logcat.txt 2>&1 & )
+          "$ADB" shell screenrecord --time-limit 420 --bit-rate 4000000 /sdcard/demo.mp4 &
+          "$ADB" shell am start -n com.ecricket.manager/com.unity3d.player.UnityPlayerActivity --ez ecrm_autodemo true
+          mkdir -p shots
+          ok=0
+          for i in $(seq 1 62); do
+            sleep 8
+            "$ADB" exec-out screencap -p > shots/step_$(printf '%02d' $i).png || true
+            "$ADB" logcat -d | grep "AutoDemo" | tail -3 || true
+            if "$ADB" logcat -d | grep -q "AUTODEMO_COMPLETE"; then ok=1; echo "=== AUTO-DEMO COMPLETE (step $i) ==="; break; fi
+            if "$ADB" logcat -d | grep -q "AUTODEMO_FAIL"; then echo "=== AUTO-DEMO FAILED ==="; break; fi
+          done
+          "$ADB" exec-out screencap -p > shots/final.png || true
+          "$ADB" pull /sdcard/demo.mp4 demo.mp4 || true
+          pkill -f "adb logcat" || true
+          ls -la shots/ | head -25
+          echo "=== RESULT: ok=$ok ==="
+          if [ "$ok" != "1" ]; then
+            echo "##[error]Auto-playthrough did NOT complete — stage markers above"
+            "$ADB" logcat -d | grep -E "AutoDemo|\[Boot\]|FATAL|ANR|Signal" | tail -30 || true
+            exit 1
+          fi
+          if grep -qE "FATAL EXCEPTION|ANR in com.ecricket" logcat.txt; then
+            echo "##[error]Fatal crash / ANR detected in game"
+            exit 1
+          fi
+
+      - name: Upload gameplay screenshots
+        uses: actions/upload-artifact@v4
+        with:
+          name: gameplay-screenshots
+          path: shots/
+          if-no-files-found: error
+          retention-days: 30
+
+      - name: Upload gameplay video
+        uses: actions/upload-artifact@v4
+        with:
+          name: gameplay-video
+          path: demo.mp4
+          if-no-files-found: ignore
+          retention-days: 30
+
+      - name: Upload Android logcat
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: android-logcat
+          path: logcat.txt
+          if-no-files-found: ignore
+          retention-days: 7
+
+      - name: Attach gameplay media to GitHub Release (tag builds)
+        if: startsWith(github.ref, 'refs/tags/')
+        uses: softprops/action-gh-release@v2
+        with:
+          files: demo.mp4

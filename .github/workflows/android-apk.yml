@@ -119,10 +119,12 @@ jobs:
 
       - name: Boot Android 11 emulator (API 30, x86_64, software GPU)
         run: |
-          yes | sdkmanager --licenses > /dev/null 2>&1 || true
-          sdkmanager --install "system-images;android-30;google_apis;x86_64" "emulator" "platform-tools" > /dev/null
-          echo no | avdmanager create avd -n ecrm -k "system-images;android-30;google_apis;x86_64" -d pixel_4 --force
-          "$ANDROID_HOME/emulator/emulator" -avd ecrm -no-window -no-audio -gpu swiftshader_indirect -no-boot-anim -no-snapshot -memory 4096 -cores 4 &
+          SDKM="$ANDROID_HOME/cmdline-tools/latest/bin/sdkmanager"
+          AVDM="$ANDROID_HOME/cmdline-tools/latest/bin/avdmanager"
+          yes | "$SDKM" --licenses > /dev/null 2>&1 || true
+          "$SDKM" --install "system-images;android-30;google_apis;x86_64" "emulator" "platform-tools" > /dev/null
+          echo no | "$AVDM" create avd -n ecrm -k "system-images;android-30;google_apis;x86_64" -d pixel_4 --force
+          "$ANDROID_HOME/emulator/emulator" -avd ecrm -no-window -no-audio -gpu swiftshader_indirect -no-boot-anim -no-snapshot -memory 4096 -cores 4 > emulator.log 2>&1 &
           ADB="$ANDROID_HOME/platform-tools/adb"
           "$ADB" wait-for-device
           for i in $(seq 1 60); do
@@ -130,6 +132,10 @@ jobs:
             if [ "$b" = "1" ]; then echo "BOOT COMPLETE after ~$((i*5))s"; break; fi
             sleep 5
           done
+          b=$("$ADB" shell getprop sys.boot_completed 2>/dev/null | tr -d '\r' | tr -d ' ')
+          if [ "$b" != "1" ]; then
+            echo "##[error]Emulator failed to boot in 300s"; tail -30 emulator.log || true; exit 1
+          fi
           "$ADB" shell getprop ro.build.version.release || true
 
       - name: Install game, run full auto-playthrough, capture screenshots + video
