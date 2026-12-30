@@ -181,8 +181,7 @@ namespace ECricket {
                 ? "Career: M " + p.stats.m + "  Runs " + p.stats.runs + "  Avg " + p.stats.avg.ToString("0.0") + "  SR " + p.stats.sr.ToString("0.0") + "  Wkts " + p.stats.wkts
                 : "Career: —";
             _profile.text = p.roleStr + "  ·  " + p.country + (p.overseas ? " (overseas)" : " (India)") + "  ·  Age " + p.age
-                + "  ·  " + (p.batHand == "L" ? "LHB" : "RHB") + (p.keeper ? "  ·  WK" : "") + "
-" + career;
+                + "  ·  " + (p.batHand == "L" ? "LHB" : "RHB") + (p.keeper ? "  ·  WK" : "") + "\n" + career;
         }
 
         private void BuildPurseTable() {
