@@ -63,6 +63,40 @@ namespace ECricket {
         private void Stage(string name) {
             Debug.Log("[AutoDemo] STAGE " + name + " OK (scene=" + SceneManager.GetActiveScene().name + ")");
         }
+
+        /// Game-side screenshot from the Unity framebuffer (works even when the
+        /// emulator surface-flinger path renders black). Writes to the app's
+        /// external files dir, which adb can pull on an emulator.
+        private IEnumerator CaptureShot(string name) {
+            try {
+                string dir = Application.externalStoragePath;
+                ScreenCapture.CaptureScreenshot(dir + "/ecrm_" + name + ".png");
+                Debug.Log("[AutoDemo] screenshot -> " + dir + "/ecrm_" + name + ".png");
+            } catch (Exception e) { Debug.LogWarning("[AutoDemo] screenshot failed: " + e.Message); }
+            yield return new WaitForSeconds(1.2f);
+        }
+
+        /// Clicks whichever of the two buttons appears first (game has two valid flows).
+        private IEnumerator ClickEither(string a, string b, float timeout) {
+            float t = 0f;
+            while (t < timeout) {
+                var ba = Btn(a);
+                if (ba != null) {
+                    Debug.Log("[AutoDemo] click '" + a + "' (flow A)");
+                    ba.onClick.Invoke();
+                    yield break;
+                }
+                var bb = Btn(b);
+                if (bb != null) {
+                    Debug.Log("[AutoDemo] click '" + b + "' (flow B)");
+                    bb.onClick.Invoke();
+                    yield break;
+                }
+                t += 0.5f;
+                yield return new WaitForSeconds(0.5f);
+            }
+            Fail("neither '" + a + "' nor '" + b + "' appeared (scene=" + SceneManager.GetActiveScene().name + ")");
+        }
         private void Fail(string why) {
             Debug.LogError("[AutoDemo] AUTODEMO_FAIL: " + why);
             _dead = true;
@@ -75,6 +109,7 @@ namespace ECricket {
             if (_dead) yield break;
             yield return new WaitForSeconds(1.2f);
             Stage("menu");
+            yield return CaptureShot("01_menu");
 
             // 2. team select -> RCB -> NewCareer -> Auction scene
             yield return new WaitForSeconds(0.8f);
@@ -88,7 +123,8 @@ namespace ECricket {
             // 3. auction: choice panel -> run full auction -> bid twice, pass, exit
             //    (AuctionRoom3D.Build blocks the main thread for a long time on swiftshader)
             Stage("auction_choice");
-            yield return ClickWhenVisible("auction", 120f);
+            yield return CaptureShot("02_auction_room");
+            yield return ClickEither("auction", "bid", 120f);
             if (_dead) yield break;
             yield return new WaitForSeconds(3f);
             Stage("auction_bidding");
@@ -97,6 +133,7 @@ namespace ECricket {
             yield return new WaitForSeconds(2.5f);
             yield return ClickWhenVisible("bid", 60f);
             if (_dead) yield break;
+            yield return CaptureShot("03_bidding");
             yield return new WaitForSeconds(2.5f);
             yield return ClickWhenVisible("pass", 60f);
             if (_dead) yield break;
@@ -115,6 +152,7 @@ namespace ECricket {
             if (_dead) yield break;
             yield return new WaitForSeconds(2.5f);
             Stage("season_screen");
+            yield return CaptureShot("04_season_table");
             yield return ClickWhenVisible("simwk", 60f);
             if (_dead) yield break;
             yield return new WaitForSeconds(4f);
@@ -130,11 +168,13 @@ namespace ECricket {
             if (_dead) yield break;
             yield return new WaitForSeconds(25f);
             Stage("match_3d");
+            yield return CaptureShot("05_match_play");
             yield return new WaitForSeconds(20f);
             yield return ClickWhenVisible("cam", 120f);
             if (_dead) yield break;
             yield return new WaitForSeconds(5f);
             Stage("match_boundary_cam");
+            yield return CaptureShot("06_match_boundary");
             yield return ClickWhenVisible("quit", 120f);
             if (_dead) yield break;
             yield return WaitScene("Season", 90f);
@@ -151,6 +191,7 @@ namespace ECricket {
             if (_dead) yield break;
             yield return new WaitForSeconds(2f);
             Stage("settings");
+            yield return CaptureShot("07_settings");
 
             Debug.Log("[AutoDemo] AUTODEMO_COMPLETE — all stages passed");
         }

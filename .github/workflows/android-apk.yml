@@ -201,6 +201,9 @@ jobs:
             [ "$ok" = "1" ] && break
             if "$ADB" logcat -d | grep -q "AUTODEMO_FAIL"; then break; fi
           done
+          "$ADB" shell ls "/sdcard/Android/data/com.ecricket.manager/files/" || true
+          mkdir -p shots/game
+          "$ADB" pull "/sdcard/Android/data/com.ecricket.manager/files/." shots/game/ || true
           "$ADB" exec-out screencap -p > shots/final.png || true
           "$ADB" pull /sdcard/demo.mp4 demo.mp4 || true
           pkill -f "adb logcat" || true
