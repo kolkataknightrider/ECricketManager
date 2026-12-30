@@ -82,7 +82,14 @@ jobs:
           "$ADB" logcat -c
           ( "$ADB" logcat -v time > logcat.txt 2>&1 & )
           "$ADB" shell screenrecord --time-limit 420 --bit-rate 4000000 /sdcard/demo.mp4 &
-          "$ADB" shell am start -n com.ecricket.manager/com.unity3d.player.UnityPlayerActivity --ez ecrm_autodemo true
+          "$ADB" shell pm list packages | grep ecricket || { echo "##[error]package missing"; exit 1; }
+          ACT=$("$ADB" shell cmd package resolve-activity --brief -c android.intent.category.LAUNCHER com.ecricket.manager | tail -1 | tr -d '\r' | tr -d ' ')
+          case "$ACT" in
+            */*) : ;;
+            *) ACT="com.ecricket.manager/com.unity3d.player.UnityPlayerActivity" ;;
+          esac
+          echo "Launcher activity: $ACT"
+          "$ADB" shell am start -n "$ACT" --ez ecrm_autodemo true
           mkdir -p shots
           ok=0
           for i in $(seq 1 62); do
