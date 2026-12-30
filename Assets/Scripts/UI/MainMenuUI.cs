@@ -39,8 +39,10 @@ namespace ECricket {
                 catch (Exception e) { Debug.LogError("[Boot] Playoffs init failed: " + e.Message); }
                 if (gm.PendingAuctionFirst) {
                     gm.PendingAuctionFirst = false;
+                    Debug.Log("[MainMenuUI] PendingAuctionFirst -> bouncing to Auction");
                     GameManager.GoScene("Auction");
                 } else if (gm.PendingSeasonScreenTab != "") {
+                    Debug.Log("[MainMenuUI] PendingSeasonScreenTab='" + gm.PendingSeasonScreenTab + "' -> jumping to Season");
                     GameManager.GoScene("Season");
                 }
             }

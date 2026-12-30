@@ -38,8 +38,15 @@ namespace ECricket {
             if (_running || _finished) { Destroy(gameObject); return; }
             _running = true;
             DontDestroyOnLoad(gameObject);
+            SceneManager.sceneLoaded += OnSceneLoaded;
             StartCoroutine(Run());
         }
+
+        private void OnSceneLoaded(Scene s, LoadSceneMode m) {
+            Debug.Log("[AutoDemo] SCENE LOADED: " + s.name + " mode=" + m + " -> active=" + SceneManager.GetActiveScene().name);
+        }
+
+        private void OnDestroy() { SceneManager.sceneLoaded -= OnSceneLoaded; }
 
         private Button Btn(string name) {
             var go = GameObject.Find(name);
@@ -72,10 +79,12 @@ namespace ECricket {
         }
 
         private IEnumerator WaitSceneEither(string a, string b, float timeout) {
-            float t = 0f;
+            float t = 0f; int lastLog = -1;
             while (t < timeout) {
                 var cur = SceneManager.GetActiveScene().name;
                 if (cur == a || cur == b) yield break;
+                int bucket = (int)(t / 10f);
+                if (bucket > lastLog) { lastLog = bucket; Debug.Log("[AutoDemo] waiting [" + a + "|" + b + "] t=" + (int)t + "s scene=" + cur); }
                 t += 0.5f;
                 yield return new WaitForSeconds(0.5f);
             }
@@ -195,37 +204,44 @@ namespace ECricket {
             yield return ClickWhenVisible("bid", 60f);
             if (_dead) yield break;
             yield return CaptureShot("03_bidding");
-            yield return new WaitForSeconds(2.5f);
-            yield return ClickWhenVisible("pass", 60f);
+
+            // 3b. DRIVE THE AUCTION TO COMPLETION (v7). Exiting early is a dead end:
+            //     MainMenuUI bounces straight back into the unfinished auction
+            //     (PendingAuctionFirst) and AuctionUI.Start rebuilds it from scratch.
+            //     So we stay and drive it: bid -> pass per lot. 'pass' hammers the lot
+            //     when the user is NOT the high bidder (instant resolution); when the
+            //     user IS leading, pass is a no-op and the hammer timer resolves it.
+            //     User wins lots while bidding -> squad needs >=11 for AutoPick XI.
+            //     When the pool empties, RunAuction's tail (Finish -> autosave -> 2.5s)
+            //     loads Season by itself. NOTE: swiftshader stretches WaitForSeconds
+            //     ~2.5x wall-clock, so budgets here are in scaled game time.
+            Stage("auction_drive");
+            int bids = 0, passes = 0; float drive = 0f; int lastLog = 0; bool phaseBid = true;
+            while (!_dead) {
+                string cur = SceneManager.GetActiveScene().name;
+                if (cur != "Auction") break;
+                if (drive > 500f) { Fail("auction never finished after 500s (bids=" + bids + " passes=" + passes + ")"); yield break; }
+                if (phaseBid && drive < 100f) {
+                    var b = Btn("bid");
+                    if (b != null) { bids++; try { b.onClick.Invoke(); } catch (Exception e) { Debug.LogWarning("[AutoDemo] bid invoke failed: " + e.Message); } phaseBid = false; }
+                } else {
+                    var pb = Btn("pass");
+                    if (pb != null) { passes++; try { pb.onClick.Invoke(); } catch (Exception e) { Debug.LogWarning("[AutoDemo] pass invoke failed: " + e.Message); } phaseBid = true; }
+                }
+                int bucket = (int)(drive / 30f);
+                if (bucket > lastLog) { lastLog = bucket; Debug.Log("[AutoDemo] auction drive t=" + (int)drive + "s bids=" + bids + " passes=" + passes); }
+                yield return new WaitForSeconds(1.5f);
+                drive += 1.5f;
+            }
             if (_dead) yield break;
-            yield return new WaitForSeconds(3f);
-            yield return ClickWhenVisible("exit", 90f);
-            if (_dead) yield break;
-            // The auction loop's tail (Finish -> autosave -> GoScene("Season")) races any
-            // navigation we attempt — DO NOT click anything while it settles (v4 bug).
-            yield return new WaitForSeconds(8f);
-            yield return WaitSceneEither("Season", "MainMenu", 120f);
+            Debug.Log("[AutoDemo] auction drive DONE t=" + (int)drive + "s bids=" + bids + " passes=" + passes + " scene=" + SceneManager.GetActiveScene().name);
+            yield return WaitScene("Season", 120f);
             if (_dead) yield break;
             yield return new WaitForSeconds(1.5f);
             Stage("auction_exit");
-
-            // 4. season screen: if the auction was exited early we are on MainMenu —
-            //    go to Season via its menu button; if Season already loaded, skip.
-            if (SceneManager.GetActiveScene().name == "MainMenu") {
-                yield return ClickWhenVisible("season", 60f);
-                if (_dead) yield break;
-            }
-            yield return WaitScene("Season", 120f);
-            if (_dead) yield break;
             yield return new WaitForSeconds(2.5f);
             Stage("season_screen");
             yield return CaptureShot("04_season_table");
-            yield return ClickWhenVisible("simwk", 60f);
-            if (_dead) yield break;
-            yield return new WaitForSeconds(4f);
-            yield return ClickWhenVisible("simwk", 60f);
-            if (_dead) yield break;
-            yield return new WaitForSeconds(4f);
             Stage("season_table");
 
             // 5. live 3D match: play next fixture, watch ~45s, switch camera, quit
@@ -240,26 +256,30 @@ namespace ECricket {
             // If the user won the toss a bat/bowl decision panel appears — optional.
             yield return TryClickEither("bat", "bowl", 45f);
             if (_dead) yield break;
-            yield return new WaitForSeconds(25f);
+            yield return new WaitForSeconds(12f);
             Stage("match_3d");
             yield return CaptureShot("05_match_play");
-            yield return new WaitForSeconds(20f);
+            yield return new WaitForSeconds(10f);
             yield return ClickWhenVisible("cam", 120f);
             if (_dead) yield break;
             yield return new WaitForSeconds(5f);
             Stage("match_boundary_cam");
             yield return CaptureShot("06_match_boundary");
-            yield return ClickWhenVisible("quit", 120f);
-            if (_dead) yield break;
-            yield return WaitScene("Season", 90f);
+            if (SceneManager.GetActiveScene().name == "Match") {
+                yield return ClickWhenVisible("quit", 120f);
+                if (_dead) yield break;
+            }
+            yield return WaitSceneEither("Season", "MainMenu", 90f);
             if (_dead) yield break;
             yield return new WaitForSeconds(1.5f);
 
-            // 6. back to menu -> settings screen
-            yield return ClickWhenVisible("back", 60f);
-            if (_dead) yield break;
-            yield return WaitScene("MainMenu", 90f);
-            if (_dead) yield break;
+            // 6. back to menu -> settings screen (skip 'back' if already on MainMenu)
+            if (SceneManager.GetActiveScene().name != "MainMenu") {
+                yield return ClickWhenVisible("back", 60f);
+                if (_dead) yield break;
+                yield return WaitScene("MainMenu", 90f);
+                if (_dead) yield break;
+            }
             yield return new WaitForSeconds(1.2f);
             yield return ClickWhenVisible("settings", 60f);
             if (_dead) yield break;

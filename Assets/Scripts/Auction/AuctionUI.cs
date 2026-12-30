@@ -20,7 +20,7 @@ namespace ECricket {
 
         private void Start() {
             var gm = GameManager.I;
-            if (gm != null) gm.PendingAuctionFirst = false;   // auction screen reached: menu must NOT bounce us back here on next visit
+            if (gm != null) { Debug.Log("[AuctionUI] Start (PendingAuctionFirst was " + gm.PendingAuctionFirst + ")"); gm.PendingAuctionFirst = false; }   // auction screen reached: menu must NOT bounce us back here on next visit
             if (GameDatabase.I == null) { GameDatabase.I = new GameDatabase(); GameDatabase.I.Load(); }
             if (GameDatabase.I.players.Count == 0) GameDatabase.I.Load();
             GameDatabase.I.SyncRosters();
