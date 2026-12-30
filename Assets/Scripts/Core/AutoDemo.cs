@@ -11,6 +11,12 @@ namespace ECricket {
     /// NOTE: CI emulator renders on swiftshader (software GPU) — 3D scene builds block the
     /// main thread for 30-120s, so every timeout here is generous by design.
     public class AutoDemo : MonoBehaviour {
+        private static bool _running, _finished;
+
+        /// True only for the FIRST trigger in a process: returning to MainMenu
+        /// re-runs MainMenuUI.Start and would otherwise spawn a second demo.
+        public static bool ShouldStart() { return Requested() && !_running && !_finished; }
+
         public static bool Requested() {
 #if UNITY_ANDROID && !UNITY_EDITOR
             try {
@@ -29,6 +35,8 @@ namespace ECricket {
         private bool _dead;
 
         private void Start() {
+            if (_running || _finished) { Destroy(gameObject); return; }
+            _running = true;
             DontDestroyOnLoad(gameObject);
             StartCoroutine(Run());
         }
@@ -139,6 +147,7 @@ namespace ECricket {
         private void Fail(string why) {
             Debug.LogError("[AutoDemo] AUTODEMO_FAIL: " + why);
             _dead = true;
+            _finished = true;
         }
 
         private IEnumerator Run() {
@@ -243,6 +252,8 @@ namespace ECricket {
             yield return CaptureShot("07_settings");
 
             Debug.Log("[AutoDemo] AUTODEMO_COMPLETE — all stages passed");
+            _running = false;
+            _finished = true;
         }
     }
 }
