@@ -299,6 +299,15 @@ namespace ECricket {
             yield return WaitSceneEither("Season", "MainMenu", 120f);
             if (_dead) yield break;
             yield return new WaitForSeconds(1.5f);
+            // an active career returns to the Season scene after quitting a match —
+            // go back to the main menu first (menu buttons live there)
+            if (SceneManager.GetActiveScene().name != "MainMenu") {
+                yield return ClickWhenVisible("back", 60f);
+                if (_dead) yield break;
+                yield return WaitScene("MainMenu", 90f);
+                if (_dead) yield break;
+                yield return new WaitForSeconds(1.5f);
+            }
 
             // 10. live auction bidding: menu -> IPL Auction -> RUN FULL AUCTION -> bid, bid, shot, pass.
             //     We finish here (leaving a running auction mid-lot is fine — demo over).
