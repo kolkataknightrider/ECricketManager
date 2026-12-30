@@ -19,10 +19,12 @@ namespace ECricket.EditorTools {
             DoBuild(path);
         }
 
-        public static void DoBuild(string path) {
+        public static void DoBuild(string path) { DoBuild(path, AndroidArchitecture.ARMv7 | AndroidArchitecture.ARM64); }
+
+        public static void DoBuild(string path, AndroidArchitecture arch) {
             try {
                 PlayerSettings.SetScriptingBackend(BuildTargetGroup.Android, ScriptingImplementation.IL2CPP);
-                PlayerSettings.Android.targetArchitectures = AndroidArchitecture.ARMv7 | AndroidArchitecture.ARM64;
+                PlayerSettings.Android.targetArchitectures = arch;
                 PlayerSettings.defaultInterfaceOrientation = UIOrientation.LandscapeLeft;
                 PlayerSettings.applicationIdentifier = "com.ecricket.manager";
             } catch (Exception e) { Debug.LogWarning("PlayerSettings tweak failed: " + e.Message); }

@@ -95,7 +95,7 @@ jobs:
         if: startsWith(github.ref, 'refs/tags/')
         uses: softprops/action-gh-release@v2
         with:
-          files: build/Android/*.apk
+          files: build/Android/ECricketManager.apk
 
   playtest:
     needs: buildApk
@@ -163,7 +163,8 @@ jobs:
       - name: Install game, run full auto-playthrough, capture screenshots + video
         run: |
           ADB="$ANDROID_HOME/platform-tools/adb"
-          APK=$(ls apk/*.apk | head -1)
+          APK=$(ls apk/ECricketManager-x86*.apk 2>/dev/null | head -1)
+          if [ -z "$APK" ]; then APK=$(ls apk/*.apk | head -1); fi
           echo "APK: $APK"
           "$ADB" install -r "$APK"
           "$ADB" logcat -c

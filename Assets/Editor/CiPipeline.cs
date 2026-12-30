@@ -39,16 +39,29 @@ namespace ECricket.EditorTools {
                 return;
             }
 
-            // 4) Build APK (debug-signed => directly installable on any Android phone)
+            // 4) Build APKs (debug-signed => directly installable)
+            //    ARMv7+ARM64  -> phones (release asset)
+            //    X86_64       -> CI emulator playtest (GitHub Actions Android emulator is x86_64)
             string outPath = Application.isBatchMode ? "build/Android/ECricketManager.apk" : "Builds/ECricketManager.apk";
-            Debug.Log("[CiPipeline] Building APK -> " + outPath);
+            Debug.Log("[CiPipeline] Building phone APK (ARMv7+ARM64) -> " + outPath);
             BuildAndroid.DoBuild(outPath);
-
-            if (System.IO.File.Exists(outPath)) {
-                Debug.Log("[CiPipeline] ===== SUCCESS: " + outPath + " =====");
-            } else {
-                Debug.LogError("[CiPipeline] ===== BUILD FAILED: output APK not found =====");
+            if (!System.IO.File.Exists(outPath)) {
+                Debug.LogError("[CiPipeline] ===== BUILD FAILED: phone APK not found =====");
                 EditorApplication.Exit(1);
+                return;
+            }
+            Debug.Log("[CiPipeline] ===== SUCCESS: " + outPath + " =====");
+
+            if (Application.isBatchMode) {
+                string x86Path = "build/Android/ECricketManager-x86.apk";
+                Debug.Log("[CiPipeline] Building emulator APK (X86_64) -> " + x86Path);
+                BuildAndroid.DoBuild(x86Path, UnityEngine.AndroidArchitecture.X86_64);
+                if (!System.IO.File.Exists(x86Path)) {
+                    Debug.LogError("[CiPipeline] ===== BUILD FAILED: emulator APK not found =====");
+                    EditorApplication.Exit(1);
+                    return;
+                }
+                Debug.Log("[CiPipeline] ===== SUCCESS: " + x86Path + " =====");
             }
         }
     }
