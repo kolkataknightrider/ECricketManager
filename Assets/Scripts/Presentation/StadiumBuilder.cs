@@ -1,4 +1,5 @@
 using UnityEngine;
+using UnityEngine.UI;
 
 namespace ECricket {
     /// Procedural 3D stadium: striped real-grass outfield, textured pitch, boundary rope,
