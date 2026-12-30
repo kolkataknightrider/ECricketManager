@@ -169,7 +169,7 @@ jobs:
           "$ADB" install -r "$APK"
           "$ADB" logcat -c
           ( "$ADB" logcat -v time > logcat.txt 2>&1 & )
-          "$ADB" shell screenrecord --time-limit 420 --bit-rate 4000000 /sdcard/demo.mp4 &
+          "$ADB" shell screenrecord --time-limit 780 --bit-rate 4000000 /sdcard/demo.mp4 &
           RECORD_PID=$!
           "$ADB" shell pm list packages | grep ecricket || { echo "##[error]package missing"; exit 1; }
           ACT=$("$ADB" shell cmd package resolve-activity --brief -c android.intent.category.LAUNCHER com.ecricket.manager | tail -1 | tr -d '\r' | tr -d ' ')
@@ -181,7 +181,7 @@ jobs:
           "$ADB" shell am start -n "$ACT" --ez ecrm_autodemo true
           mkdir -p shots
           ok=0
-          for i in $(seq 1 62); do
+          for i in $(seq 1 95); do
             sleep 8
             "$ADB" exec-out screencap -p > shots/step_$(printf '%02d' $i).png || true
             LOG=$("$ADB" logcat -d | grep "AutoDemo" | tail -3)
@@ -205,6 +205,7 @@ jobs:
           fi
 
       - name: Upload gameplay screenshots
+        if: always()
         uses: actions/upload-artifact@v4
         with:
           name: gameplay-screenshots
