@@ -38,9 +38,15 @@ namespace ECricket {
         }
 
         public void AutoSave() {
-            if (Season == null) return;
-            var data = new SaveData { userTeamId = UserTeamId, season = Season };
+            var data = BuildSaveData();
+            if (data == null) return;
             SaveSystem.Save(0, data);
+        }
+
+        /// Current career as a save blob (null when no career is loaded).
+        public SaveData BuildSaveData() {
+            if (Season == null) return null;
+            return new SaveData { userTeamId = UserTeamId, season = Season };
         }
 
         public void SeasonScene(string tab) { PendingSeasonScreenTab = tab; GoScene("Season"); }

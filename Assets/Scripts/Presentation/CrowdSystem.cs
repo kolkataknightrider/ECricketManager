@@ -12,11 +12,12 @@ namespace ECricket {
         private int _count;
         private float _wave = 0f;
 
-        public static CrowdSystem Build(Transform anchor, bool performanceMode) {
+        public static CrowdSystem Build(Transform anchor, bool performanceMode, int crowdQuality = 2) {
             var go = new GameObject("Crowd");
             go.transform.SetParent(anchor, false);
             var cs = go.AddComponent<CrowdSystem>();
-            cs.Init(performanceMode ? 3000 : 9000);
+            int count = performanceMode || crowdQuality <= 0 ? 3000 : crowdQuality == 1 ? 6000 : 9000;
+            cs.Init(count);
             return cs;
         }
         private void Init(int count) {

@@ -18,6 +18,7 @@ namespace ECricket {
         public bool performanceMode = false;
         public float auctionPurseCrore = GameConfig.DefaultPurseCrore;
         public int simSpeed = 1;            // 0 slow 1 normal 2 fast
+        public int crowdQuality = 2;        // 0 low 1 medium 2 high
     }
 
     /// Applies and persists user settings. URP quality switching uses runtime URP assets (no asset dependency).

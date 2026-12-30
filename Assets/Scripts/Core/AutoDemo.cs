@@ -286,6 +286,51 @@ namespace ECricket {
             yield return new WaitForSeconds(2f);
             Stage("settings");
             yield return CaptureShot("07_settings");
+            yield return ClickWhenVisible("back", 60f);          // close the settings overlay
+            if (_dead) yield break;
+            yield return new WaitForSeconds(1.5f);
+
+            // 7. statistics centre
+            yield return ClickWhenVisible("stats", 60f);
+            if (_dead) yield break;
+            yield return new WaitForSeconds(2f);
+            Stage("stats");
+            yield return CaptureShot("08_stats");
+            yield return ClickWhenVisible("back", 60f);
+            if (_dead) yield break;
+            yield return new WaitForSeconds(1.5f);
+
+            // 8. save & load centre
+            yield return ClickWhenVisible("saveload", 60f);
+            if (_dead) yield break;
+            yield return new WaitForSeconds(2f);
+            Stage("saveload");
+            yield return CaptureShot("09_saveload");
+            yield return ClickWhenVisible("back", 60f);
+            if (_dead) yield break;
+            yield return new WaitForSeconds(1.5f);
+
+            // 9. quick match: pick MI, straight into a live 3D match vs a random rival
+            yield return ClickWhenVisible("quick", 60f);
+            if (_dead) yield break;
+            yield return new WaitForSeconds(1.5f);
+            yield return ClickWhenVisible("MI", 90f);
+            if (_dead) yield break;
+            yield return WaitScene("Match", 180f);
+            if (_dead) yield break;
+            yield return new WaitForSeconds(3f);
+            yield return ClickEither("heads", "tails", 90f);
+            if (_dead) yield break;
+            yield return TryClickEither("bat", "bowl", 45f);
+            if (_dead) yield break;
+            yield return new WaitForSeconds(10f);
+            Stage("quickmatch");
+            yield return CaptureShot("10_quickmatch");
+            yield return ClickWhenVisible("quit", 120f);
+            if (_dead) yield break;
+            yield return WaitSceneEither("Season", "MainMenu", 120f);
+            if (_dead) yield break;
+            yield return new WaitForSeconds(1.5f);
 
             Debug.Log("[AutoDemo] AUTODEMO_COMPLETE — all stages passed");
             _running = false;

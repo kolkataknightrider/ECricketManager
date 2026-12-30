@@ -34,7 +34,7 @@ namespace ECricket {
             _commentary.Load();
             bool perf = SettingsManager.I != null && SettingsManager.I.Data.performanceMode;
             _stadium = StadiumBuilder.Build(transform, cfg.venue, perf);
-            _crowd = CrowdSystem.Build(_stadium.CrowdAnchor, perf);
+            _crowd = CrowdSystem.Build(_stadium.CrowdAnchor, perf, SettingsManager.I != null ? SettingsManager.I.Data.crowdQuality : 2);
             _cam = CameraDirector.Attach(Camera.main);
             _replay = gameObject.AddComponent<ReplaySystem>();
             var camGo = Camera.main.gameObject;

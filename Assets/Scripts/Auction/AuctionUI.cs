@@ -17,6 +17,8 @@ namespace ECricket {
         private float _stepDelay = 1.2f;
         private string _lastLotEvent;
         private PlayerAvatar _lotAvatar;
+        private Text _profile;
+        private Text[] _purseRows;
 
         private void Start() {
             var gm = GameManager.I;
@@ -29,8 +31,6 @@ namespace ECricket {
             Localizer.I.Load();
             bool perf = SettingsManager.I.Data.performanceMode;
             _room = AuctionRoom3D.Build(transform, perf);
-            Camera.main.transform.position = new Vector3(0, 6.5f, 14f);
-            Camera.main.transform.rotation = Quaternion.LookRotation(new Vector3(0, 4.5f, -6f) - Camera.main.transform.position);
             float purse = SettingsManager.I.Data.auctionPurseCrore;
             _auction = new AuctionManager(purse);
             _auction.BuildLots();
@@ -97,6 +97,9 @@ namespace ECricket {
             var team = GameDatabase.I.Team(GameManager.I.UserTeamId);
             _purse = UIFactory.Label(panel, "pu", Localizer.I.T("purse") + ": " + ContractManager.Cr(team != null ? team.purseCr : 0f), 28, TextAnchor.MiddleLeft, Color.green);
             UIFactory.Place(_purse, new Vector2(0.03f, 0.47f), new Vector2(0.6f, 0.55f), Vector2.zero, Vector2.zero);
+            _profile = UIFactory.Label(panel, "pr", "", 21, TextAnchor.MiddleLeft, UIFactory.Dim);
+            UIFactory.Place(_profile, new Vector2(0.03f, 0.345f), new Vector2(0.95f, 0.46f), Vector2.zero, Vector2.zero);
+            BuildPurseTable();
             _statusLine = UIFactory.Label(panel, "st", "", 24, TextAnchor.MiddleLeft, UIFactory.Dim);
             UIFactory.Place(_statusLine, new Vector2(0.03f, 0.41f), new Vector2(0.95f, 0.47f), Vector2.zero, Vector2.zero);
             _bidBtn = UIFactory.TextButton(panel, "bid", Localizer.I.T("bid") + " (+)", new Vector2(0.03f, 0.22f), new Vector2(0.3f, 0.38f), Vector2.zero, Vector2.zero,
@@ -135,11 +138,18 @@ namespace ECricket {
             _currentBid.text = Localizer.I.T("current_bid") + ": " + ContractManager.Cr(lot.currentBidCr);
             var leader = GameDatabase.I.Team(lot.highBidder);
             _leader.text = Localizer.I.T("live_bid") + ": " + (leader != null ? leader.name : "—");
+            if (_room != null) {
+                _room.SetLotScreen(p != null ? p.name : "?", Localizer.I.T("current_bid") + ": " + ContractManager.Cr(lot.currentBidCr),
+                    leader != null ? "HIGHEST BID  " + leader.shortName : "", null);
+                _room.RaisePaddle(teamId);
+            }
+            ShowProfile(p);
             if (AudioDirector.I != null) AudioDirector.I.Gavel();
             _commentary.Speak("bidRaise", new Dictionary<string, string> { { "team", leader != null ? leader.shortName : teamId }, { "amount", ContractManager.Cr(bid) } });
             if (lot.currentBidCr >= _recordBid && lot.currentBidCr > 5f) {
                 _commentary.Speak("recordBid", new Dictionary<string, string> { { "player", p != null ? p.name : "" }, { "amount", ContractManager.Cr(bid) } });
                 _recordBid = lot.currentBidCr;
+                if (_room != null) _room.SetStandings("RECORD  " + ContractManager.Cr(_recordBid));
             }
             RefreshFeed();
         }
@@ -150,16 +160,72 @@ namespace ECricket {
             var p = GameDatabase.I.Player(lot.playerId);
             var t = GameDatabase.I.Team(teamId);
             _room.Gavel();
+            if (_room != null) _room.SetLotScreen(p != null ? p.name : "", "SOLD", "", null);
             if (!string.IsNullOrEmpty(teamId)) {
                 _room.CelebrateRep(teamId);
+                ShowBanner("SOLD!", p != null ? p.name + "  →  " + t.shortName + "  " + ContractManager.Cr(price) : "", new Color(0.05f, 0.45f, 0.16f, 0.94f));
                 _statusLine.text = Localizer.I.T("sold") + " — " + p.name + " → " + t.shortName + " " + ContractManager.Cr(price);
                 _commentary.Speak("sold", new Dictionary<string, string> { { "team", t.shortName }, { "amount", ContractManager.Cr(price) }, { "player", p.name } });
             } else {
+                ShowBanner("UNSOLD", p != null ? p.name + "  ·  base " + ContractManager.Cr(lot.basePriceCr) : "", new Color(0.4f, 0.1f, 0.1f, 0.94f));
                 _statusLine.text = Localizer.I.T("unsold") + " — " + p.name;
                 _commentary.Speak("unsold", new Dictionary<string, string> { { "player", p.name }, { "base", ContractManager.Cr(lot.basePriceCr) } });
             }
             RefreshPurse();
             RefreshFeed();
+        }
+
+        private void ShowProfile(PlayerData p) {
+            if (_profile == null || p == null) return;
+            string career = p.stats != null
+                ? "Career: M " + p.stats.m + "  Runs " + p.stats.runs + "  Avg " + p.stats.avg.ToString("0.0") + "  SR " + p.stats.sr.ToString("0.0") + "  Wkts " + p.stats.wkts
+                : "Career: —";
+            _profile.text = p.roleStr + "  ·  " + p.country + (p.overseas ? " (overseas)" : " (India)") + "  ·  Age " + p.age
+                + "  ·  " + (p.batHand == "L" ? "LHB" : "RHB") + (p.keeper ? "  ·  WK" : "") + "
+" + career;
+        }
+
+        private void BuildPurseTable() {
+            var tbl = UIFactory.PanelBox(_canvas.transform, "purseTable", new Vector2(0.775f, 0.10f), new Vector2(0.99f, 0.96f), Vector2.zero, Vector2.zero, new Color(0.02f, 0.04f, 0.09f, 0.85f));
+            var edge = UIFactory.PanelBox(tbl.transform, "edge", new Vector2(0, 0), new Vector2(0.008f, 1), Vector2.zero, Vector2.zero, UIFactory.Accent);
+            var head = UIFactory.Label(tbl.transform, "h", "FRANCHISE PURSES", 20, TextAnchor.MiddleCenter, UIFactory.Accent);
+            UIFactory.Place(head, new Vector2(0, 0.94f), Vector2.one, Vector2.zero, Vector2.zero);
+            _purseRows = new Text[GameDatabase.I.TeamIds.Count];
+            for (int i = 0; i < GameDatabase.I.TeamIds.Count; i++) {
+                var t = GameDatabase.I.Team(GameDatabase.I.TeamIds[i]);
+                float yTop = 0.94f - (i + 1) * 0.085f;
+                var row = UIFactory.PanelBox(tbl.transform, "pr" + t.id, new Vector2(0.02f, yTop), new Vector2(0.98f, yTop + 0.08f), Vector2.zero, Vector2.zero, new Color(1, 1, 1, 0.04f));
+                var chip = UIFactory.PanelBox(row.transform, "chip", new Vector2(0.02f, 0.18f), new Vector2(0.10f, 0.82f), Vector2.zero, Vector2.zero, PlayerAvatar.Hex(t.color));
+                var lbl = UIFactory.Label(row.transform, "l", "", 17, TextAnchor.MiddleLeft, Color.white);
+                UIFactory.Place(lbl, new Vector2(0.13f, 0), Vector2.one, new Vector2(2, 0), new Vector2(-2, 0));
+                _purseRows[i] = lbl;
+            }
+            RefreshPurseTable();
+        }
+
+        private void RefreshPurseTable() {
+            if (_purseRows == null) return;
+            for (int i = 0; i < _purseRows.Length; i++) {
+                if (_purseRows[i] == null) continue;
+                var t = GameDatabase.I.Team(GameDatabase.I.TeamIds[i]);
+                if (t == null) continue;
+                int n = GameDatabase.I.AllPlayersOf(t.id).Count;
+                _purseRows[i].text = t.shortName + "  " + ContractManager.Cr(t.purseCr) + " Cr   ·  " + n;
+            }
+        }
+
+        private void ShowBanner(string big, string small, Color bg) {
+            var ban = UIFactory.PanelBox(_canvas.transform, "banner", new Vector2(0.30f, 0.42f), new Vector2(0.70f, 0.58f), Vector2.zero, Vector2.zero, bg);
+            var b1 = UIFactory.Label(ban.transform, "b1", big, 54, TextAnchor.MiddleCenter, Color.white);
+            UIFactory.Place(b1, new Vector2(0, 0.45f), Vector2.one, Vector2.zero, Vector2.zero);
+            var b2 = UIFactory.Label(ban.transform, "b2", small, 24, TextAnchor.MiddleCenter, Color.white);
+            UIFactory.Place(b2, new Vector2(0, 0), new Vector2(1, 0.45f), Vector2.zero, Vector2.zero);
+            StartCoroutine(BannerFade(ban.gameObject));
+        }
+
+        private IEnumerator BannerFade(GameObject go) {
+            yield return new WaitForSeconds(2.2f);
+            if (go != null) Destroy(go);
         }
 
         private void RefreshFeed() {
@@ -180,6 +246,7 @@ namespace ECricket {
         private void RefreshPurse() {
             var team = GameDatabase.I.Team(GameManager.I.UserTeamId);
             if (_purse != null && team != null) _purse.text = Localizer.I.T("purse") + ": " + ContractManager.Cr(team.purseCr) + "   ·   Squad: " + GameDatabase.I.AllPlayersOf(GameManager.I.UserTeamId).Count + "/" + GameConfig.SquadMax;
+            RefreshPurseTable();
         }
 
         private IEnumerator RunAuction() {
