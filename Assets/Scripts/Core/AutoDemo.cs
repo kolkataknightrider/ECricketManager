@@ -69,7 +69,9 @@ namespace ECricket {
         /// external files dir, which adb can pull on an emulator.
         private IEnumerator CaptureShot(string name) {
             try {
-                string dir = Application.externalStoragePath;
+                // App-owned external dir (no permission needed) that adb can pull on an emulator.
+                string dir = "/sdcard/Android/data/" + Application.identifier + "/files";
+                System.IO.Directory.CreateDirectory(dir);
                 ScreenCapture.CaptureScreenshot(dir + "/ecrm_" + name + ".png");
                 Debug.Log("[AutoDemo] screenshot -> " + dir + "/ecrm_" + name + ".png");
             } catch (Exception e) { Debug.LogWarning("[AutoDemo] screenshot failed: " + e.Message); }
