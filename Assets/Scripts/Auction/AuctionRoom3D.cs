@@ -125,15 +125,8 @@ namespace ECricket {
                 wall.transform.position = new Vector3(s * 17f, 5.5f, -17.2f);
                 wall.transform.rotation = Quaternion.Euler(0f, -s * 28f, 0f);   // front face toward the room centre (mirrored text otherwise)
                 SetColor(wall, new Color(0.04f, 0.05f, 0.10f));
-                // Texts float just in front of each wall with the SAME orientation as the
-                // main LED texts (parented to the room root, unrotated) — that orientation
-                // is proven readable; inheriting the wall tilt mirrored them.
-                var t1 = TextOn(root.transform, "side" + s, s < 0 ? "IPL AUCTION" : "RECORD BID", 60, new Color(1f, 0.62f, 0.2f));
-                t1.transform.position = new Vector3(s * 15.6f, 7.4f, -16.6f);
-                t1.transform.localScale = Vector3.one * 0.065f;
-                var t2 = TextOn(root.transform, "side2" + s, s < 0 ? "SEASON 2026" : "—", 46, Color.white);
-                t2.transform.position = new Vector3(s * 15.6f, 4.7f, -16.6f);
-                t2.transform.localScale = Vector3.one * 0.05f;
+                var t1 = room.RoomText("side" + s, s < 0 ? "IPL AUCTION" : "RECORD BID", new Vector3(s * 15.6f, 7.4f, -16.6f), 0.065f, new Color(1f, 0.62f, 0.2f));
+                var t2 = room.RoomText("side2" + s, s < 0 ? "SEASON 2026" : "—", new Vector3(s * 15.6f, 4.7f, -16.6f), 0.05f, Color.white);
                 if (s > 0) room._sideRecord = t2;
             }
 
@@ -228,21 +221,21 @@ namespace ECricket {
 
         // ---------- LED screen text ----------
         private void BuildScreenTexts() {
-            var nameT = TextOn(null, "LEDName", "IPL AUCTION 2026", 64, new Color(1f, 0.62f, 0.2f));
-            nameT.transform.SetParent(transform, false);
-            nameT.transform.position = new Vector3(0, 3.3f, -16.9f);
-            nameT.transform.localScale = Vector3.one * 0.13f;
-            _mainName = nameT;
-            var bidT = TextOn(null, "LEDBid", "BASE —", 80, Color.white);
-            bidT.transform.SetParent(transform, false);
-            bidT.transform.position = new Vector3(0, 1.1f, -16.9f);
-            bidT.transform.localScale = Vector3.one * 0.16f;
-            _mainBid = bidT;
-            var leadT = TextOn(null, "LEDLeader", "First lot coming up", 52, new Color(0.55f, 0.85f, 1f));
-            leadT.transform.SetParent(transform, false);
-            leadT.transform.position = new Vector3(0, -1.6f, -16.9f);
-            leadT.transform.localScale = Vector3.one * 0.10f;
-            _mainLeader = leadT;
+            _mainName = RoomText("LEDName", "IPL AUCTION 2026", new Vector3(0, 3.3f, -16.9f), 0.13f, new Color(1f, 0.62f, 0.2f));
+            _mainBid = RoomText("LEDBid", "BASE —", new Vector3(0, 1.1f, -16.9f), 0.16f, Color.white);
+            _mainLeader = RoomText("LEDLeader", "First lot coming up", new Vector3(0, -1.6f, -16.9f), 0.10f, new Color(0.55f, 0.85f, 1f));
+        }
+
+        /// A readable world-space text on this room's back plane: parented to the ROOT and
+        /// rotated 180 deg on Y (the same orientation the stadium scoreboard canvas uses).
+        /// Unrotated TextMeshes mirror themselves when viewed from a camera looking down -z.
+        private TextMesh RoomText(string name, string text, Vector3 pos, float scale, Color c) {
+            var tm = TextOn(null, name, text, 64, c);
+            tm.transform.SetParent(transform, false);
+            tm.transform.position = pos;
+            tm.transform.localScale = Vector3.one * scale;
+            tm.transform.rotation = Quaternion.Euler(0f, 180f, 0f);
+            return tm;
         }
 
         private static TextMesh TextOn(Transform parent, string name, string text, int fontSize, Color c) {
