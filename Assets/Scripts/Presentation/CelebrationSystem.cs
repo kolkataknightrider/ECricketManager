@@ -36,8 +36,7 @@ namespace ECricket {
             var cup = GameObject.CreatePrimitive(PrimitiveType.Cylinder);
             cup.transform.SetParent(trophy.transform, false);
             cup.transform.localScale = new Vector3(0.4f, 0.5f, 0.4f);
-            var shader = Shader.Find("Universal Render Pipeline/Lit");
-            if (shader == null) shader = Shader.Find("Standard");
+            var shader = ECricket.SafeShader.Get("Universal Render Pipeline/Lit", "Standard", "UI/Default");
             var gold = new Material(shader); gold.color = new Color(1f, 0.84f, 0.2f); gold.SetFloat("_Metallic", 0.9f); gold.SetFloat("_Smoothness", 0.8f);
             cup.GetComponent<MeshRenderer>().sharedMaterial = gold;
             var baseplate = GameObject.CreatePrimitive(PrimitiveType.Cube);

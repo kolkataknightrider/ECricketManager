@@ -120,8 +120,7 @@ namespace ECricket {
         }
         private static void SetColor(GameObject go, Color c) {
             var mr = go.GetComponent<MeshRenderer>();
-            var shader = Shader.Find("Universal Render Pipeline/Lit");
-            if (shader == null) shader = Shader.Find("Standard");
+            var shader = ECricket.SafeShader.Get("Universal Render Pipeline/Lit", "Standard", "UI/Default");
             var m = new Material(shader); m.color = c; mr.sharedMaterial = m;
         }
     }

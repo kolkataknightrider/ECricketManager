@@ -57,8 +57,7 @@ namespace ECricket {
             var lr = rope.AddComponent<LineRenderer>();
             lr.positionCount = 73;
             lr.startWidth = 0.12f; lr.endWidth = 0.12f;
-            lr.material = new Material(Shader.Find("Universal Render Pipeline/Unlit"));
-            if (lr.material == null || lr.material.shader == null) lr.material = new Material(Shader.Find("Unlit/Color"));
+            lr.material = new Material(ECricket.SafeShader.Get("Universal Render Pipeline/Unlit", "Unlit/Color", "UI/Default"));
             lr.material.color = Color.white;
             for (int i = 0; i < 73; i++) {
                 float a = i / 72f * Mathf.PI * 2f;
@@ -139,8 +138,7 @@ namespace ECricket {
 
         private static void SetColor(GameObject go, Color c) {
             var mr = go.GetComponent<MeshRenderer>();
-            var shader = Shader.Find("Universal Render Pipeline/Lit");
-            if (shader == null) shader = Shader.Find("Standard");
+            var shader = ECricket.SafeShader.Get("Universal Render Pipeline/Lit", "Standard", "UI/Default");
             var m = new Material(shader);
             m.color = c;
             mr.sharedMaterial = m;

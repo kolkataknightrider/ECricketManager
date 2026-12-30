@@ -29,8 +29,7 @@ namespace ECricket {
                 skin = new Color[] { new Color(0.85f, 0.65f, 0.52f), new Color(0.72f, 0.5f, 0.38f),
                                      new Color(0.55f, 0.37f, 0.27f), new Color(0.42f, 0.27f, 0.19f) }[tone];
             }
-            var mat = new Material(Shader.Find("Universal Render Pipeline/Lit"));
-            if (mat == null || mat.shader == null) mat = new Material(Shader.Find("Standard"));
+            var mat = new Material(ECricket.SafeShader.Get("Universal Render Pipeline/Lit", "Standard", "UI/Default"));
             mat.enableInstancing = true;
 
             av.Pelvis = Limb(root.transform, "pelvis", new Vector3(0, 0.95f * height, 0), new Vector3(0.3f, 0.18f, 0.22f) * build, pants, mat);

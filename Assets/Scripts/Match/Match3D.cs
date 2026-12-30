@@ -42,16 +42,14 @@ namespace ECricket {
             ballGo.name = "Ball";
             ballGo.transform.localScale = Vector3.one * 0.13f;
             var mr = ballGo.GetComponent<MeshRenderer>();
-            var shader = Shader.Find("Universal Render Pipeline/Lit");
-            if (shader == null) shader = Shader.Find("Standard");
+            var shader = ECricket.SafeShader.Get("Universal Render Pipeline/Lit", "Standard", "UI/Default");
             var m = new Material(shader); m.color = Color.white; mr.sharedMaterial = m;
             _ball = ballGo.transform;
             if (SettingsManager.I == null || SettingsManager.I.Data.ballTrail) {
                 _ballTrail = ballGo.AddComponent<TrailRenderer>();
                 _ballTrail.time = 0.5f;
                 _ballTrail.startWidth = 0.06f; _ballTrail.endWidth = 0.01f;
-                var ts = Shader.Find("Universal Render Pipeline/Unlit");
-                if (ts == null) ts = Shader.Find("Unlit/Color");
+                var ts = ECricket.SafeShader.Get("Universal Render Pipeline/Unlit", "Unlit/Color", "UI/Default");
                 _ballTrail.material = new Material(ts);
                 _ballTrail.material.color = Color.white;
             }

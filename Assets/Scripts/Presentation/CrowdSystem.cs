@@ -27,8 +27,7 @@ namespace ECricket {
             _quad.uv = new[] { new Vector2(0, 0), new Vector2(1, 0), new Vector2(1, 1), new Vector2(0, 1) };
             _quad.triangles = new[] { 0, 2, 1, 0, 3, 2 };
             _quad.RecalculateNormals();
-            var shader = Shader.Find("ECricket/CrowdInstanced");
-            if (shader == null) shader = Shader.Find("Universal Render Pipeline/Unlit");
+            var shader = ECricket.SafeShader.Get("ECricket/CrowdInstanced", "Universal Render Pipeline/Unlit", "UI/Default");
             _mat = new Material(shader);
             var rng = new Rng(2026);
             const int batch = 500;
@@ -72,8 +71,7 @@ namespace ECricket {
                 var go = GameObject.CreatePrimitive(PrimitiveType.Cube);
                 go.name = "confetti";
                 var mr = go.GetComponent<MeshRenderer>();
-                var shader = Shader.Find("Universal Render Pipeline/Unlit");
-                if (shader == null) shader = Shader.Find("Unlit/Color");
+                var shader = ECricket.SafeShader.Get("Universal Render Pipeline/Unlit", "Unlit/Color", "UI/Default");
                 var m = new Material(shader); m.color = c; mr.sharedMaterial = m;
                 go.transform.localScale = new Vector3(0.18f, 0.02f, 0.12f);
                 float a = Random.Range(0f, Mathf.PI * 2f);

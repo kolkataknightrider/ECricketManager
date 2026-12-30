@@ -17,8 +17,7 @@ namespace ECricket {
             _trail = go.AddComponent<LineRenderer>();
             _trail.positionCount = 0;
             _trail.startWidth = 0.1f; _trail.endWidth = 0.1f;
-            var shader = Shader.Find("Universal Render Pipeline/Unlit");
-            if (shader == null) shader = Shader.Find("Unlit/Color");
+            var shader = ECricket.SafeShader.Get("Universal Render Pipeline/Unlit", "Unlit/Color", "UI/Default");
             _trail.material = new Material(shader);
             _trail.material.color = new Color(1f, 0.5f, 0.1f, 0.6f);
             _trail.gameObject.SetActive(false);

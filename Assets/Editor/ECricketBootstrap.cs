@@ -42,6 +42,7 @@ namespace ECricket.EditorTools {
             AddSymbol("ECRM_URP");
             ConfigurePlayerSettings();
             CreateUrpAssets();
+            CreateShaderKeepers();
             PreloadUrpShaders();
             Debug.Log("[ECricket] SetupHeadless complete (URP assets, Android settings, shader preload).");
         }
@@ -159,6 +160,28 @@ namespace ECricket.EditorTools {
                 QualitySettings.renderPipeline = high;
                 Debug.Log("[ECricket] URP default pipeline = " + high.name + " (Resources-based, renderer valid).");
             }
+        }
+
+        /// Materials referencing URP shaders — guarantees the shaders ship in the build,
+        /// so runtime Shader.Find() succeeds on device (otherwise they get stripped => crashes).
+        private static void CreateShaderKeepers() {
+            System.IO.Directory.CreateDirectory("Assets/Data/Resources/ECricket");
+            var names = new[] {
+                "Universal Render Pipeline/Lit", "Universal Render Pipeline/Unlit",
+                "Universal Render Pipeline/Simple Lit", "Universal Render Pipeline/Particles/Unlit",
+                "Sprites/Default", "UI/Default"
+            };
+            int made = 0;
+            foreach (var n in names) {
+                var sh = Shader.Find(n);
+                if (sh == null) continue;
+                string safe = n.Replace(" ", "_").Replace("/", "_");
+                string path = "Assets/Data/Resources/ECricket/keep_" + safe + ".mat";
+                if (AssetDatabase.LoadAssetAtPath<Material>(path) != null) continue;
+                AssetDatabase.CreateAsset(new Material(sh), path);
+                made++;
+            }
+            if (made > 0) { AssetDatabase.SaveAssets(); Debug.Log("[ECricket] " + made + " shader-keeper materials written to Resources."); }
         }
 
         /// URP shaders must ship in the build for runtime Shader.Find() to work (procedural materials).
