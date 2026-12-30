@@ -15,6 +15,7 @@ permissions:
 
 jobs:
   buildApk:
+    timeout-minutes: 180
     name: Build ECricketManager.apk
     runs-on: ubuntu-latest
     env:

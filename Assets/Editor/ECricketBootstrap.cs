@@ -84,6 +84,24 @@ namespace ECricket.EditorTools {
             var urpType = Type.GetType("UnityEngine.Rendering.Universal.UniversalRenderPipelineAsset, Unity.RenderPipelines.Universal.Runtime");
             if (urpType == null) { Debug.LogWarning("[ECricket] URP not installed; skipping URP asset creation."); return; }
             System.IO.Directory.CreateDirectory("Assets/Settings");
+
+            // A URP asset is invalid without a default renderer (ScriptableRendererData).
+            // Create one exactly the way URP's own Create menu does: CreateInstance + CreateAsset —
+            // the [Reload] attributes then auto-populate the built-in blit/postprocess shaders.
+            const string rendererPath = "Assets/Settings/ECricket_Renderer.asset";
+            var rendererDataType = Type.GetType("UnityEngine.Rendering.Universal.UniversalRendererData, Unity.RenderPipelines.Universal.Runtime");
+            Object rendererData = null;
+            if (rendererDataType != null) {
+                rendererData = AssetDatabase.LoadAssetAtPath<Object>(rendererPath);
+                if (rendererData == null) {
+                    rendererData = (Object)ScriptableObject.CreateInstance(rendererDataType);
+                    AssetDatabase.CreateAsset(rendererData, rendererPath);
+                    Debug.Log("[ECricket] Default URP renderer data created at " + rendererPath);
+                }
+            } else {
+                Debug.LogWarning("[ECricket] UniversalRendererData type not found — renderer assignment skipped!");
+            }
+
             string[][] specs = {
                 new[] { "ECricketURP_Low.asset", "0.62", "0", "1" },
                 new[] { "ECricketURP_Medium.asset", "0.8", "1", "2" },
@@ -93,17 +111,27 @@ namespace ECricket.EditorTools {
             RenderPipelineAsset first = null;
             foreach (var spec in specs) {
                 string path = "Assets/Settings/" + spec[0];
-                var existing = AssetDatabase.LoadAssetAtPath<RenderPipelineAsset>(path);
-                if (existing != null) { if (first == null) first = existing; continue; }
-                var asset = ScriptableObject.CreateInstance(urpType);
-                SetProp(asset, "renderScale", float.Parse(spec[1]));
-                SetProp(asset, "msaaSampleCount", int.Parse(spec[3]));
-                bool shadows = float.Parse(spec[2]) > 0;
-                SetProp(asset, "mainLightShadowsSupported", shadows);
-                SetProp(asset, "shadowDistance", shadows ? 120f : 0f);
-                SetProp(asset, "additionalLightsShadowsSupported", false);
-                AssetDatabase.CreateAsset(asset, path);
-                if (first == null) first = (RenderPipelineAsset)asset;
+                var asset = AssetDatabase.LoadAssetAtPath<RenderPipelineAsset>(path);
+                if (asset == null) {
+                    asset = (RenderPipelineAsset)ScriptableObject.CreateInstance(urpType);
+                    SetProp(asset, "renderScale", float.Parse(spec[1]));
+                    SetProp(asset, "msaaSampleCount", int.Parse(spec[3]));
+                    bool shadows = float.Parse(spec[2]) > 0;
+                    SetProp(asset, "shadowDistance", shadows ? 120f : 0f);
+                    AssetDatabase.CreateAsset(asset, path);
+                }
+                if (rendererData != null) {
+                    var so = new SerializedObject(asset);
+                    var list = so.FindProperty("m_RendererDataList");
+                    if (list != null && list.arraySize == 0) list.arraySize = 1;
+                    if (list != null && list.arraySize > 0) {
+                        list.GetArrayElementAtIndex(0).objectReferenceValue = rendererData;
+                        var defIdx = so.FindProperty("m_DefaultRendererIndex");
+                        if (defIdx != null) defIdx.intValue = 0;
+                    }
+                    so.ApplyModifiedPropertiesWithoutUndo();
+                }
+                if (first == null) first = asset;
             }
             AssetDatabase.SaveAssets();
             // Assign at BUILD time so the player build runs URP from the first frame
