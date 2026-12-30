@@ -50,7 +50,13 @@ jobs:
           done
           if [ "$ok" != "1" ]; then echo "##[error]sdkmanager failed after 3 attempts"; exit 1; fi
           echo "--- create AVD ---"
-          echo no | timeout 90 "$AVDM" create avd -n ecrm -k "$IMG" -d pixel_4 --force || { echo "##[error]avdmanager failed"; exit 1; }
+          export ANDROID_AVD_HOME="$HOME/.android/avd"
+          mkdir -p "$ANDROID_AVD_HOME"
+          echo no | timeout 90 "$AVDM" create avd -n ecrm -k "$IMG" -d pixel_4 --force 2>&1 | tail -6
+          if [ -f "$ANDROID_AVD_HOME/ecrm.ini" ]; then echo "AVD OK at $ANDROID_AVD_HOME"; else
+            echo "##[error]AVD ini missing — searching..."; find /home/runner -name "ecrm.ini" 2>/dev/null | head -3; exit 1
+          fi
+          ls "$ANDROID_AVD_HOME"
           echo "--- launch emulator ---"
           "$ANDROID_HOME/emulator/emulator" -avd ecrm -no-window -no-audio -gpu swiftshader_indirect -no-boot-anim -no-snapshot -memory 4096 -cores 4 > emulator.log 2>&1 &
           ADB="$ANDROID_HOME/platform-tools/adb"
