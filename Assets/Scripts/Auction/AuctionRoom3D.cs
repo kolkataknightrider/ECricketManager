@@ -48,9 +48,23 @@ namespace ECricket {
             var back = GameObject.CreatePrimitive(PrimitiveType.Cube);
             back.name = "BackWall";
             back.transform.SetParent(root.transform, false);
-            back.transform.localScale = new Vector3(60, 16, 0.5f);
-            back.transform.position = new Vector3(0, 8, -18.5f);
+            back.transform.localScale = new Vector3(84, 26, 0.5f);
+            back.transform.position = new Vector3(0, 13, -18.8f);
             SetColor(back, new Color(0.10f, 0.08f, 0.18f));
+            for (int sSide = -1; sSide <= 1; sSide += 2) {
+                var swall = GameObject.CreatePrimitive(PrimitiveType.Cube);
+                swall.name = "RoomWall";
+                swall.transform.SetParent(root.transform, false);
+                swall.transform.localScale = new Vector3(0.5f, 26, 44f);
+                swall.transform.position = new Vector3(sSide * 33f, 13, -2f);
+                SetColor(swall, new Color(0.08f, 0.07f, 0.15f));
+            }
+            var ceil = GameObject.CreatePrimitive(PrimitiveType.Cube);
+            ceil.name = "Ceiling";
+            ceil.transform.SetParent(root.transform, false);
+            ceil.transform.localScale = new Vector3(68, 0.4f, 46f);
+            ceil.transform.position = new Vector3(0, 16.5f, -1f);
+            SetColor(ceil, new Color(0.05f, 0.05f, 0.10f));
             for (int i = -4; i <= 4; i++) {
                 if (Mathf.Abs(i) == 1) continue;   // clear of the main screen
                 var strip = GameObject.CreatePrimitive(PrimitiveType.Cube);
@@ -214,17 +228,17 @@ namespace ECricket {
             var nameT = TextOn(null, "LEDName", "IPL AUCTION 2026", 64, new Color(1f, 0.62f, 0.2f));
             nameT.transform.SetParent(transform, false);
             nameT.transform.position = new Vector3(0, 3.3f, -16.9f);
-            nameT.transform.localScale = Vector3.one * 0.10f;
+            nameT.transform.localScale = Vector3.one * 0.13f;
             _mainName = nameT;
             var bidT = TextOn(null, "LEDBid", "BASE —", 80, Color.white);
             bidT.transform.SetParent(transform, false);
             bidT.transform.position = new Vector3(0, 1.1f, -16.9f);
-            bidT.transform.localScale = Vector3.one * 0.12f;
+            bidT.transform.localScale = Vector3.one * 0.16f;
             _mainBid = bidT;
             var leadT = TextOn(null, "LEDLeader", "First lot coming up", 52, new Color(0.55f, 0.85f, 1f));
             leadT.transform.SetParent(transform, false);
             leadT.transform.position = new Vector3(0, -1.6f, -16.9f);
-            leadT.transform.localScale = Vector3.one * 0.08f;
+            leadT.transform.localScale = Vector3.one * 0.10f;
             _mainLeader = leadT;
         }
 
