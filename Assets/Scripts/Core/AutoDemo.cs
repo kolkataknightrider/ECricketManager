@@ -69,18 +69,26 @@ namespace ECricket {
         /// external files dir, which adb can pull on an emulator.
         private IEnumerator CaptureShot(string name) {
             try {
-                // App-owned external dir (no permission needed) that adb can pull on an emulator.
+                // ScreenCapture treats the path as relative to persistentDataPath on Android.
+                string tmp = "ecrm_tmp.png";
+                ScreenCapture.CaptureScreenshot(tmp);
+                yield return null; yield return null;   // capture completes end of frame
+                string src = Application.persistentDataPath + "/" + tmp;
                 string dir = "/sdcard/Android/data/" + Application.identifier + "/files";
                 System.IO.Directory.CreateDirectory(dir);
-                ScreenCapture.CaptureScreenshot(dir + "/ecrm_" + name + ".png");
-                Debug.Log("[AutoDemo] screenshot -> " + dir + "/ecrm_" + name + ".png");
+                if (System.IO.File.Exists(src)) {
+                    System.IO.File.Copy(src, dir + "/ecrm_" + name + ".png", true);
+                    Debug.Log("[AutoDemo] screenshot saved: ecrm_" + name + ".png (" + new System.IO.FileInfo(src).Length + "B)");
+                } else {
+                    Debug.LogWarning("[AutoDemo] capture not found at " + src);
+                }
             } catch (Exception e) { Debug.LogWarning("[AutoDemo] screenshot failed: " + e.Message); }
-            yield return new WaitForSeconds(1.2f);
+            yield return new WaitForSeconds(1.0f);
         }
 
         /// Clicks whichever of the two buttons appears first (game has two valid flows).
         private IEnumerator ClickEither(string a, string b, float timeout) {
-            float t = 0f;
+            float t = 0f; int dumped = 0;
             while (t < timeout) {
                 var ba = Btn(a);
                 if (ba != null) {
@@ -95,6 +103,20 @@ namespace ECricket {
                     yield break;
                 }
                 t += 0.5f;
+                if (t > 8f && dumped < 4) {   // diagnostic dump: what does the scene actually contain?
+                    dumped++;
+                    var canvases = Resources.FindObjectsOfTypeAll<Canvas>();
+                    var buttons = Resources.FindObjectsOfTypeAll<Button>();
+                    var uiComp = FindObjectOfType<AuctionUI>();
+                    string names = "";
+                    foreach (var c in canvases) names += c.name + "(act=" + c.gameObject.activeInHierarchy + ") ";
+                    string bnames = "";
+                    foreach (var bt in buttons) bnames += bt.name + "(act=" + bt.gameObject.activeInHierarchy + ") ";
+                    Debug.Log("[AutoDemo] DUMP t=" + t + " scene=" + SceneManager.GetActiveScene().name +
+                        " AuctionUI=" + (uiComp != null) +
+                        " canvases[" + canvases.Length + "]: " + names +
+                        " buttons[" + buttons.Length + "]: " + bnames);
+                }
                 yield return new WaitForSeconds(0.5f);
             }
             Fail("neither '" + a + "' nor '" + b + "' appeared (scene=" + SceneManager.GetActiveScene().name + ")");
