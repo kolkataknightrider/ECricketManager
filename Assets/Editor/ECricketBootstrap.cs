@@ -90,11 +90,11 @@ namespace ECricket.EditorTools {
             // the [Reload] attributes then auto-populate the built-in blit/postprocess shaders.
             const string rendererPath = "Assets/Settings/ECricket_Renderer.asset";
             var rendererDataType = Type.GetType("UnityEngine.Rendering.Universal.UniversalRendererData, Unity.RenderPipelines.Universal.Runtime");
-            Object rendererData = null;
+            UnityEngine.Object rendererData = null;
             if (rendererDataType != null) {
-                rendererData = AssetDatabase.LoadAssetAtPath<Object>(rendererPath);
+                rendererData = AssetDatabase.LoadAssetAtPath<UnityEngine.Object>(rendererPath);
                 if (rendererData == null) {
-                    rendererData = (Object)ScriptableObject.CreateInstance(rendererDataType);
+                    rendererData = (UnityEngine.Object)ScriptableObject.CreateInstance(rendererDataType);
                     AssetDatabase.CreateAsset(rendererData, rendererPath);
                     Debug.Log("[ECricket] Default URP renderer data created at " + rendererPath);
                 }
