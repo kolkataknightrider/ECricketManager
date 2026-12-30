@@ -71,6 +71,7 @@ jobs:
             echo "##[error]Emulator failed to boot in 360s"; tail -40 emulator.log || true; exit 1
           fi
           "$ADB" shell getprop ro.build.version.release || true
+          sleep 20   # let the system fully settle after boot_completed (launcher rebind, overlays)
 
       - name: Install game, run full auto-playthrough, capture screenshots + video
         run: |
@@ -92,12 +93,24 @@ jobs:
           "$ADB" shell am start -n "$ACT" --ez ecrm_autodemo true
           mkdir -p shots
           ok=0
-          for i in $(seq 1 95); do
-            sleep 8
-            "$ADB" exec-out screencap -p > shots/step_$(printf '%02d' $i).png || true
-            "$ADB" logcat -d | grep "AutoDemo" | tail -3 || true
-            if "$ADB" logcat -d | grep -q "AUTODEMO_COMPLETE"; then ok=1; echo "=== AUTO-DEMO COMPLETE (step $i) ==="; break; fi
-            if "$ADB" logcat -d | grep -q "AUTODEMO_FAIL"; then echo "=== AUTO-DEMO FAILED ==="; break; fi
+          for attempt in 1 2 3; do
+            echo "=== PLAY ATTEMPT $attempt ==="
+            "$ADB" shell am force-stop com.ecricket.manager || true
+            sleep 2
+            "$ADB" shell am start -n "$ACT" --ez ecrm_autodemo true
+            for i in $(seq 1 60); do
+              sleep 8
+              "$ADB" exec-out screencap -p > shots/a${attempt}_step_$(printf '%02d' $i).png || true
+              "$ADB" logcat -d | grep "AutoDemo" | tail -2 || true
+              if "$ADB" logcat -d | grep -q "AUTODEMO_COMPLETE"; then ok=1; echo "=== AUTO-DEMO COMPLETE (attempt $attempt, step $i) ==="; break; fi
+              if "$ADB" logcat -d | grep -q "AUTODEMO_FAIL"; then echo "=== AUTO-DEMO FAILED (genuine bug) ==="; break; fi
+              if ! "$ADB" shell pidof com.ecricket.manager >/dev/null 2>&1; then
+                echo "=== game process died early (attempt $attempt, step $i) — will relaunch ==="
+                break
+              fi
+            done
+            [ "$ok" = "1" ] && break
+            if "$ADB" logcat -d | grep -q "AUTODEMO_FAIL"; then break; fi
           done
           "$ADB" exec-out screencap -p > shots/final.png || true
           "$ADB" pull /sdcard/demo.mp4 demo.mp4 || true

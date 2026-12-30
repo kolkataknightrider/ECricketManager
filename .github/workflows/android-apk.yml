@@ -159,6 +159,7 @@ jobs:
             echo "##[error]Emulator failed to boot in 360s"; tail -40 emulator.log || true; exit 1
           fi
           "$ADB" shell getprop ro.build.version.release || true
+          sleep 20   # let the system fully settle after boot_completed (launcher rebind, overlays)
 
       - name: Install game, run full auto-playthrough, capture screenshots + video
         run: |
