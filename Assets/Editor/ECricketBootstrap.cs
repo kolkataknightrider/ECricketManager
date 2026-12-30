@@ -77,16 +77,18 @@ namespace ECricket.EditorTools {
                 GraphicsDeviceType.OpenGLES3, GraphicsDeviceType.Vulkan
             });
             PlayerSettings.Android.targetSdkVersion = (AndroidSdkVersions)35;   // Android 15 (numeric cast = enum-safe)
-            // IL2CPP Release + no embedded debug symbols (debug IL2CPP = ~10x larger, slower)
-            PlayerSettings.il2CppCompilerConfiguration = Il2CppCompilerConfiguration.Release;
-            PlayerSettings.Android.debugSymbolLevel = AndroidDebugSymbolLevel.None;
             PlayerSettings.SetManagedStrippingLevel(BuildTargetGroup.Android, ManagedStrippingLevel.Minimal);
             PlayerSettings.runInBackground = false;
             var assets = AssetDatabase.LoadAllAssetsAtPath("ProjectSettings/ProjectSettings.asset");
             if (assets != null && assets.Length > 0) {
                 var so = new SerializedObject(assets[0]);
                 var prop = so.FindProperty("activeInputHandler");
-                if (prop != null) { prop.intValue = 0; so.ApplyModifiedProperties(); }
+                if (prop != null) prop.intValue = 0;
+                var il2cppCfg = so.FindProperty("il2CppCompilerConfiguration");
+                if (il2cppCfg != null) il2cppCfg.intValue = 1;   // Release — smaller + faster (Debug bloats APK ~10x)
+                var dsymLevel = so.FindProperty("debugSymbolLevel");
+                if (dsymLevel != null) dsymLevel.intValue = 0;   // None — no embedded symbols
+                so.ApplyModifiedProperties();
             }
             Debug.Log("[ECricket] Player settings configured (landscape, IL2CPP, ARM64+ARMv7, min API 24, debug-signed APK).");
         }
