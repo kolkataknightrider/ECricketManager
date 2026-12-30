@@ -193,20 +193,16 @@ namespace ECricket {
             yield return new WaitForSeconds(8f);
             yield return WaitSceneEither("Season", "MainMenu", 120f);
             if (_dead) yield break;
-            // If we landed on MainMenu (auction skipped early), go to season via its button.
-            if (SceneManager.GetActiveScene().name == "MainMenu") {
-                yield return ClickWhenVisible("season", 30f);
-                if (_dead) yield break;
-                yield return WaitScene("Season", 120f);
-                if (_dead) yield break;
-            }
             yield return new WaitForSeconds(1.5f);
             Stage("auction_exit");
 
-            // 4. season screen: sim two weeks (proves no sync-sim freeze)
-            yield return ClickWhenVisible("season", 60f);
-            if (_dead) yield break;
-            yield return WaitScene("Season", 90f);
+            // 4. season screen: if the auction was exited early we are on MainMenu —
+            //    go to Season via its menu button; if Season already loaded, skip.
+            if (SceneManager.GetActiveScene().name == "MainMenu") {
+                yield return ClickWhenVisible("season", 60f);
+                if (_dead) yield break;
+            }
+            yield return WaitScene("Season", 120f);
             if (_dead) yield break;
             yield return new WaitForSeconds(2.5f);
             Stage("season_screen");
