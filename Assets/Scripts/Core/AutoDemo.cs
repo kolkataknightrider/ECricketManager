@@ -194,48 +194,16 @@ namespace ECricket {
             //    (AuctionRoom3D.Build blocks the main thread for a long time on swiftshader)
             Stage("auction_choice");
             yield return CaptureShot("02_auction_room");
-            yield return ClickEither("auction", "bid", 120f);
+            // CONTINUE WITH REAL SQUADS jumps straight to the season — a full 140-lot
+            // auction takes 15+ minutes on a software GPU. Live bidding itself is
+            // proven at the end of this demo (stage auction_live, shot 10).
+            yield return ClickWhenVisible("keep", 120f);
             if (_dead) yield break;
-            yield return new WaitForSeconds(3f);
-            Stage("auction_bidding");
-            yield return ClickWhenVisible("bid", 60f);
-            if (_dead) yield break;
-            yield return new WaitForSeconds(2.5f);
-            yield return ClickWhenVisible("bid", 60f);
-            if (_dead) yield break;
-            yield return CaptureShot("03_bidding");
+            yield return new WaitForSeconds(1.5f);
+            Stage("season_start");
+            yield return CaptureShot("03_season_start");
 
-            // 3b. DRIVE THE AUCTION TO COMPLETION (v7). Exiting early is a dead end:
-            //     MainMenuUI bounces straight back into the unfinished auction
-            //     (PendingAuctionFirst) and AuctionUI.Start rebuilds it from scratch.
-            //     So we stay and drive it: bid -> pass per lot. 'pass' hammers the lot
-            //     when the user is NOT the high bidder (instant resolution); when the
-            //     user IS leading, pass is a no-op and the hammer timer resolves it.
-            //     User wins lots while bidding -> squad needs >=11 for AutoPick XI.
-            //     When the pool empties, RunAuction's tail (Finish -> autosave -> 2.5s)
-            //     loads Season by itself. NOTE: swiftshader stretches WaitForSeconds
-            //     ~2.5x wall-clock, so budgets here are in scaled game time.
-            Stage("auction_drive");
-            int bids = 0, passes = 0; float drive = 0f; int lastLog = 0; bool phaseBid = true;
-            while (!_dead) {
-                string cur = SceneManager.GetActiveScene().name;
-                if (cur != "Auction") break;
-                if (drive > 500f) { Fail("auction never finished after 500s (bids=" + bids + " passes=" + passes + ")"); yield break; }
-                if (phaseBid && drive < 100f) {
-                    var b = Btn("bid");
-                    if (b != null) { bids++; try { b.onClick.Invoke(); } catch (Exception e) { Debug.LogWarning("[AutoDemo] bid invoke failed: " + e.Message); } phaseBid = false; }
-                } else {
-                    var pb = Btn("pass");
-                    if (pb != null) { passes++; try { pb.onClick.Invoke(); } catch (Exception e) { Debug.LogWarning("[AutoDemo] pass invoke failed: " + e.Message); } phaseBid = true; }
-                }
-                int bucket = (int)(drive / 30f);
-                if (bucket > lastLog) { lastLog = bucket; Debug.Log("[AutoDemo] auction drive t=" + (int)drive + "s bids=" + bids + " passes=" + passes); }
-                yield return new WaitForSeconds(1.5f);
-                drive += 1.5f;
-            }
-            if (_dead) yield break;
-            Debug.Log("[AutoDemo] auction drive DONE t=" + (int)drive + "s bids=" + bids + " passes=" + passes + " scene=" + SceneManager.GetActiveScene().name);
-            yield return WaitScene("Season", 120f);
+            yield return WaitScene("Season", 240f);
             if (_dead) yield break;
             yield return new WaitForSeconds(1.5f);
             Stage("auction_exit");
@@ -331,6 +299,27 @@ namespace ECricket {
             yield return WaitSceneEither("Season", "MainMenu", 120f);
             if (_dead) yield break;
             yield return new WaitForSeconds(1.5f);
+
+            // 10. live auction bidding: menu -> IPL Auction -> RUN FULL AUCTION -> bid, bid, shot, pass.
+            //     We finish here (leaving a running auction mid-lot is fine — demo over).
+            yield return ClickWhenVisible("auction", 60f);
+            if (_dead) yield break;
+            yield return WaitScene("Auction", 120f);
+            if (_dead) yield break;
+            yield return new WaitForSeconds(2f);
+            yield return ClickEither("auction", "keep", 90f);   // RUN FULL AUCTION
+            if (_dead) yield break;
+            yield return new WaitForSeconds(3f);
+            yield return ClickWhenVisible("bid", 60f);
+            if (_dead) yield break;
+            yield return new WaitForSeconds(2.5f);
+            yield return ClickWhenVisible("bid", 60f);
+            if (_dead) yield break;
+            Stage("auction_live");
+            yield return CaptureShot("10_auction_live");
+            yield return new WaitForSeconds(2f);
+            yield return ClickWhenVisible("pass", 60f);
+            if (_dead) yield break;
 
             Debug.Log("[AutoDemo] AUTODEMO_COMPLETE — all stages passed");
             _running = false;
