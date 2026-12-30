@@ -102,13 +102,19 @@ jobs:
     if: success()
     name: Playtest on Android 11 emulator
     runs-on: ubuntu-latest
-    timeout-minutes: 45
+    timeout-minutes: 60
     steps:
       - name: Download built APK
         uses: actions/download-artifact@v4
         with:
           name: ECricketManager-APK
           path: apk
+
+      - name: Cache Android system image
+        uses: actions/cache@v4
+        with:
+          path: /usr/local/lib/android/sdk/system-images/android-30
+          key: sysimg-android-30-default-x86_64
 
       - name: Enable KVM acceleration
         run: |
@@ -119,22 +125,32 @@ jobs:
 
       - name: Boot Android 11 emulator (API 30, x86_64, software GPU)
         run: |
+          set -o pipefail
           SDKM="$ANDROID_HOME/cmdline-tools/latest/bin/sdkmanager"
           AVDM="$ANDROID_HOME/cmdline-tools/latest/bin/avdmanager"
+          IMG="system-images;android-30;default;x86_64"
           yes | "$SDKM" --licenses > /dev/null 2>&1 || true
-          "$SDKM" --install "system-images;android-30;google_apis;x86_64" "emulator" "platform-tools" > /dev/null
-          echo no | "$AVDM" create avd -n ecrm -k "system-images;android-30;google_apis;x86_64" -d pixel_4 --force
+          ok=0
+          for a in 1 2 3; do
+            echo "--- sdkmanager attempt $a ---"
+            if timeout 540 "$SDKM" --install "$IMG" "emulator" "platform-tools" 2>&1 | tail -4; then ok=1; break; fi
+            sleep 5
+          done
+          if [ "$ok" != "1" ]; then echo "##[error]sdkmanager failed after 3 attempts"; exit 1; fi
+          echo "--- create AVD ---"
+          echo no | timeout 90 "$AVDM" create avd -n ecrm -k "$IMG" -d pixel_4 --force || { echo "##[error]avdmanager failed"; exit 1; }
+          echo "--- launch emulator ---"
           "$ANDROID_HOME/emulator/emulator" -avd ecrm -no-window -no-audio -gpu swiftshader_indirect -no-boot-anim -no-snapshot -memory 4096 -cores 4 > emulator.log 2>&1 &
           ADB="$ANDROID_HOME/platform-tools/adb"
-          "$ADB" wait-for-device
-          for i in $(seq 1 60); do
+          timeout 150 "$ADB" wait-for-device || { echo "##[error]adb wait-for-device timeout"; tail -20 emulator.log || true; exit 1; }
+          for i in $(seq 1 72); do
             b=$("$ADB" shell getprop sys.boot_completed 2>/dev/null | tr -d '\r' | tr -d ' ')
             if [ "$b" = "1" ]; then echo "BOOT COMPLETE after ~$((i*5))s"; break; fi
             sleep 5
           done
           b=$("$ADB" shell getprop sys.boot_completed 2>/dev/null | tr -d '\r' | tr -d ' ')
           if [ "$b" != "1" ]; then
-            echo "##[error]Emulator failed to boot in 300s"; tail -30 emulator.log || true; exit 1
+            echo "##[error]Emulator failed to boot in 360s"; tail -40 emulator.log || true; exit 1
           fi
           "$ADB" shell getprop ro.build.version.release || true
 
